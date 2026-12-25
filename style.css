@@ -183,3 +183,5 @@ code,.code,.py{font-family:ui-monospace,Menlo,Consolas,monospace}
 .abc{position:absolute;left:-8px;top:-14px;z-index:1;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#101a3a;color:#fff;border:3px solid #fff;font:normal 18px/1 "Paytone One",Lexend,sans-serif}
 @media(min-width:481px){.cmd:has(.abc){padding-inline:26px}}
 @media(max-width:480px){.abc{left:-5px;top:-12px;width:30px;height:30px;font-size:15px}.cmd:has(.abc){padding-top:20px}}
+/* Câu tập nói ở trang đầu của bài */
+.talk{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 24px}.talk>div{align-content:start}.talk .lines{grid-template-columns:minmax(0,1fr)}

@@ -66,6 +66,11 @@ const TIME='ss = 684500\nday = ss // 86400\nhour = ss % 86400 // 3600\nminute = 
 LESSONS["bai-17"]={title:"Lesson 17. Variables and assignment statements",sections:[
 {id:"muc-tieu",nav:"Goals",min:0,c:"",html:`
 <div class="stk"><h1>Variables and assignment statements</h1>${ph("Variables and assignment statements")}</div>
+${talkBox([
+["1. Chào lớp",["Good morning, class!","How are you today?","Sit down, please."]],
+["2. Giới thiệu bài",["Today is Lesson 17.","Variables and assignment.","It is easy and fun!"]],
+["3. Giới thiệu trò chơi",["Let’s play a game!","Help the cat with the boxes!","It has six missions."]],
+["4. Chia đội và chơi",["Two teams, please.","Look at the boxes.","Choose A, B, C or D.","Are you ready? Let’s go!"]]])}
 <div class="stk"><h3>After this lesson, you can:</h3><div class="three">
 <div class="box">${bi("<b>Make</b> a variable and change its value.")}</div>
 <div class="box">${bi("<b>Choose</b> a good name for a variable.")}</div>
