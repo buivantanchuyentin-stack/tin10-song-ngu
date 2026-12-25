@@ -1,5 +1,119 @@
 // Bảng phiên âm Anh - Anh (cùng kiểu với tài liệu tập huấn). Thêm từ mới cho bài sau: "từ phiên_âm".
-const IPA={};`modulo ˈmɒdjʊləʊ
+const IPA={};`laps læps
+exercises ˈeksəsaɪzɪz
+buckets ˈbʌkɪts
+tank tæŋk
+infinite ˈɪnfɪnət
+ctrl kənˈtrəʊl
+brush brʌʃ
+teeth tiːθ
+rains reɪnz
+wash wɒʃ
+dishes ˈdɪʃɪz
+clean kliːn
+basic ˈbeɪsɪk
+structures ˈstrʌktʃəz
+structure ˈstrʌktʃə
+sequential sɪˈkwenʃl
+stopped stɒpt
+forgot fəˈɡɒt
+chr ˌsiː eɪtʃ ˈɑː
+jump dʒʌmp
+stones stəʊnz
+stone stəʊn
+fall fɔːl
+listens ˈlɪsnz
+feed fiːd
+hi haɪ
+loop luːp
+range reɪndʒ
+multiples ˈmʌltɪplz
+divisor dɪˈvaɪzə
+divisors dɪˈvaɪzəz
+iteration ˌɪtəˈreɪʃn
+mixed mɪkst
+proper ˈprɒpə
+p piː
+product ˈprɒdʌkt
+bowls bəʊlz
+poor pɔː
+dirty ˈdɜːti
+opposite ˈɒpəzɪt
+logical ˈlɒdʒɪkl
+colon ˈkəʊlən
+indent ɪnˈdent
+block blɒk
+blocks blɒks
+indented ɪnˈdentɪd
+above əˈbʌv
+condition kənˈdɪʃn
+conditions kənˈdɪʃnz
+skips skɪps
+indentationerror ˌɪndenˈteɪʃn ˈerə
+nameerror ˈneɪm erə
+elif ˈelɪf
+even ˈiːvn
+price praɪs
+prices ˈpraɪsɪz
+kwh ˈkɪləwɒt aʊə
+thousand ˈθaʊznd
+dong dɒŋ
+checks tʃeks
+checked tʃekt
+k keɪ
+branching ˈbrɑːntʃɪŋ
+party ˈpɑːti
+guest ɡest
+chose tʃəʊz
+chooses ˈtʃuːzɪz
+comparison kəmˈpærɪsn
+operator ˈɒpəreɪtə
+indentation ˌɪndenˈteɪʃn
+syntax ˈsɪntæks
+oranges ˈɒrɪndʒɪz
+weight weɪt
+leap liːp
+dog dɒɡ
+duck dʌk
+slide slaɪd
+ticket ˈtɪkɪt
+hat hæt
+kids kɪdz
+dinner ˈdɪnə
+cases ˈkeɪsɪz
+commas ˈkɒməz
+sep sep
+waits weɪts
+asks ɑːsks
+deletes dɪˈliːts
+boolean ˈbuːliən
+greater ˈɡreɪtə
+str strɪŋ
+int ɪnt
+bool buːl
+conversion kənˈvɜːʃn
+color ˈkʌlə
+height haɪt
+gets ɡets
+closing ˈkləʊzɪŋ
+asked ɑːskt
+outside ˌaʊtˈsaɪd
+rectangle ˈrektæŋɡl
+width wɪdθ
+year jɪə
+sides saɪdz
+triangle ˈtraɪæŋɡl
+lets lets
+let let
+length leŋθ
+remembers rɪˈmembəz
+fat fæt
+milk mɪlk
+drink drɪŋk
+cups kʌps
+abc ˌeɪ biː ˈsiː
+cuts kʌts
+modulo ˈmɒdjʊləʊ
 candy ˈkændi
 candies ˈkændiz
 cakes keɪks
@@ -1154,10 +1268,10 @@ const numIPA=n=>n<20?ONES[n]:n<100?TENS[n/10|0]+(n%10?" "+ONES[n%10]:""):n<1000?
 const SYM={"+":"plʌs","−":"ˈmaɪnəs","×":"taɪmz","÷":"dɪˈvaɪdɪd baɪ","=":"ˈiːkwəlz","≈":"ɪz əˈbaʊt",pb:"ˈpetəbaɪts",eb:"ˈeksəbaɪts",zb:"ˈzetəbaɪts",yb:"ˈjɒtəbaɪts",tb:"ˈterəbaɪts",qr:"ˌkjuː ˈɑː",id:"ˌaɪ ˈdiː","%":"pəˈsent","/":"ɔː","·":",","°c":"dɪˈɡriːz ˈselsiəs",kb:"ˈkɪləbaɪts",mb:"ˈmeɡəbaɪts",gb:"ˈɡɪɡəbaɪts",b:"biː",c:"siː",f:"ef","wi-fi":"ˈwaɪ faɪ","10a2":"ten eɪ tuː",kg:"ˈkɪləɡræmz"};
 const MISS=new Set();
 // Số có từ 4 chữ số chỉ gồm 0 và 1 được đọc từng chữ số; còn lại đọc như số thường. "the" đổi thành ði trước nguyên âm.
-const ipa=t=>{const raw=t.replace(/&(lt|gt);/g," ").replace(/(\d) - (?=\w)|(\w) - (?=\d)/g,"$1$2 − ").replace(/(\d) \/ (?=\d)/g,"$1 slash ").replace(/\/\//g," double slash ").replace(/\*\*/g," star star ").replace(/\*/g," star ").replace(/&/g," and ").replace(/\bin (19|20)([1-9]\d)\b/gi,(m,a,b)=>"in "+(a==19?"nineteen ":"twenty ")+b).replace(/\.(py|txt|jpg|mp3)\b/g," dot $1").replace(/2¹⁰/g,"two to the power of ten").replace(/= \?/g,"= how many").replace(/^(\d[a-z]?\.|[a-d]\)) /i,"").replace(/(\d) B\b/g,"$1 bytes").replace(/\b1 GB/g,"1 gigabyte").replace(/\b1 KB/g,"1 kilobyte").replace(/\b1 MB/g,"1 megabyte").replace(/\b1 TB/g,"1 terabyte").replace(/(binary (?:number )?)10\b/gi,"$1one zero").replace(/1 \+ 1 = 10\b/g,"1 + 1 = one zero").replace(/binary 101\b/gi,"binary one zero one").replace(/bánh mì/gi,"bánh_mì").replace(/ (or|and) “/g," $1 “").toLowerCase().replace(/’/g,"'").match(/wi-fi|10a2|°c|___|[\d,]*\d(?:\.\d+)?|[\p{L}_]+(?:'[a-z]+)?|[+−×÷=≈%·/]|[.,?!:;]/gu)||[];
+const ipa=t=>{const raw=t.replace(/&lt;/g,"<").replace(/ == /g," is equal to ").replace(/ != /g," is not equal to ").replace(/ >= /g," is greater than or equal to ").replace(/ <= /g," is less than or equal to ").replace(/ > /g," is greater than ").replace(/ < /g," is less than ").replace(/</g," ").replace(/&(lt|gt);/g," ").replace(/(\d) - (?=\w)|(\w) - (?=\d)/g,"$1$2 − ").replace(/(\d) \/ (?=\d)/g,"$1 slash ").replace(/\/\//g," double slash ").replace(/\*\*/g," star star ").replace(/\*/g," star ").replace(/&/g," and ").replace(/\bin (19|20)([1-9]\d)\b/gi,(m,a,b)=>"in "+(a==19?"nineteen ":"twenty ")+b).replace(/\.(py|txt|jpg|mp3)\b/g," dot $1").replace(/2¹⁰/g,"two to the power of ten").replace(/= \?/g,"= how many").replace(/^(\d[a-z]?\.|[a-d]\)) /i,"").replace(/(\d) B\b/g,"$1 bytes").replace(/\b1 GB/g,"1 gigabyte").replace(/\b1 KB/g,"1 kilobyte").replace(/\b1 MB/g,"1 megabyte").replace(/\b1 TB/g,"1 terabyte").replace(/(binary (?:number )?)10\b/gi,"$1one zero").replace(/1 \+ 1 = 10\b/g,"1 + 1 = one zero").replace(/binary 101\b/gi,"binary one zero one").replace(/bánh mì/gi,"bánh_mì").replace(/ (or|and) “/g," $1 “").toLowerCase().replace(/’/g,"'").match(/wi-fi|10a2|°c|___|[\d,]*\d(?:\.\d+)?|[\p{L}_]+(?:'[a-z]+)?|[+−×÷=≈%·/]|[.,?!:;]/gu)||[];
  const out=raw.map(w=>{
   if(/^[.,?!:;]$/.test(w))return w;if(w=="___")return"…";if(SYM[w])return SYM[w];if(IPA[w])return IPA[w];
   if(/^\d/.test(w)){const d=w.replace(/,/g,"");if(/^[01]{4,}$/.test(w)||/^0\d/.test(w))return[...w].map(c=>ONES[c]).join(" ");const[a,b]=d.split(".");return numIPA(+a)+(b?" pɔɪnt "+[...b].map(c=>ONES[c]).join(" "):"")}
   MISS.add(w);return w.replace("_"," ")});
  const V=/^[ˈˌ]?[aeiouæɑɒɔəɜɪʊʌ]/;
- return out.map((x,i)=>{const n=out[i+1]||"";if(x=="ðə"&&V.test(n))return"ði";if(x=="tə"&&(V.test(n)||!n||/[.,?!]/.test(n)))return"tu";return x}).join(" ").replace(/ ([.,?!:;])/g,"$1").replace(/[.:;]$/,"").replace(/(\S)([ˈˌ])/g,"$1\u2060$2")};
+ return out.map((x,i)=>{const n=out[i+1]||"";if(x=="ðə"&&V.test(n))return"ði";if(x=="tə"&&(V.test(n)||!n||/[.,?!]/.test(n)))return"tu";if(x=="fə"&&(!n||/[.,?!:;]/.test(n)))return"fɔː";return x}).join(" ").replace(/ ([.,?!:;])/g,"$1").replace(/[.:;]$/,"").replace(/(\S)([ˈˌ])/g,"$1\u2060$2")};

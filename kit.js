@@ -4,15 +4,15 @@ const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const at=s=>s.replace(/"/g,"&quot;");
 const spk=t=>`<button class="spk" data-say="${at(t).replace(/_+/g,"…")}" aria-label="Nghe: ${at(t)}">${ICON}</button>`;
 // Dưới mỗi câu tiếng Anh là phiên âm, không dịch nghĩa. say: cách đọc riêng khi cần (ví dụ số nhị phân).
-const plain=t=>String(t).replace(/<br>/g," ").replace(/<[^>]+>/g,"");
+const plain=t=>String(t).replace(/<br>/g," ").replace(/<\/?[a-z][^>]*>/gi,"");
 // Chữ cái A đọc là /eɪ/, khác mạo từ "a"; dấu hai chấm sau nguyên âm dài dễ nhầm với dấu kéo dài nên đổi thành dấu phẩy
 const ph=(en,say)=>`<span class="ph">/${ipa(plain(say||en).replace(/\b(letter|Show) A\b/g,"$1 ay").replace(/\bA to F\b/g,"ay to F")).replace(/ː:/g,"ː,")}/</span>`;
-const bi=(en,say)=>`<p>${en}</p>${ph(en,say)}`;
+const bi=(en,say)=>`<p>${en}</p>${say===0?"":ph(en,say)}`;
 const line=([en])=>`<div class="ln">${spk(en)}<div>${bi(en)}</div></div>`;
 const say=(rows,note="")=>`<details class="say" open><summary>Lời giảng cho thầy cô</summary>${note?`<p style="margin:0 0 14px">${note}</p>`:""}<div class="lines">${rows.map(line).join("")}</div></details>`;
 const word=([en,tr,near,ex])=>`<div class="word">${spk(en+". "+ex)}<div><div class="h"><h3>${en}</h3><span class="ipa">${tr}</span></div><p class="near">Đọc gần giống: ${near}</p>${bi(ex)}</div></div>`;
 // Câu hỏi chọn: {id,q,vi,o:[lựa chọn],k:đáp án đúng,why}
-const pick=x=>`<div class="q${x.long?" long":""}" data-q="${x.id}"><div>${bi(x.q,x.say)}</div><div class="row">${x.o.map((o,i)=>`<button data-pick="${x.id}" data-i="${i}" aria-pressed="false">${o}${x.ip?ph(o.slice(3)):""}</button>`).join("")}</div><p class="fb" role="status" hidden></p></div>`;
+const pick=x=>`<div class="q${x.long?" long":""}" data-q="${x.id}"><div>${bi(x.q,x.say)}</div><div class="row">${x.o.map((o,i)=>`<button data-pick="${x.id}" data-i="${i}" aria-pressed="false">${o}${x.ip&&!o.includes("<code>")?ph(o.slice(3)):""}</button>`).join("")}</div><p class="fb" role="status" hidden></p></div>`;
 const num=x=>`<div class="q" data-q="${x.id}"><label for="${x.id}"><span>${x.q}</span>${x.say===0?"":ph(x.q,x.say)}</label><input id="${x.id}" data-num="${x.id}" inputmode="decimal" autocomplete="off" placeholder="?"><p class="fb" role="status" hidden></p></div>`;
 const Q={};const reg=a=>(a.forEach(x=>Q[x.id]=x),a);
 // Điểm luyện tập: cần #score và #redo
@@ -24,7 +24,7 @@ const steps=a=>`<ol class="flow">${a.map(x=>`<li><div class="kd"><b>${x.k}</b><s
 // Khung ghi vở
 const note=a=>`<div class="nb"><p class="nt">Write in your notebook <span>(Ghi vở)</span></p>${a.map(([c,t])=>`<div class="n${c=="c"?"p":c}">${c=="c"?`<p>${t}</p>`:bi(t)}</div>`).join("")}</div>`;
 // Kiểm tra nhanh: 5 câu bốn phương án, phiên âm nằm trong nút. a: [câu hỏi, các phương án, đáp án đúng, lời giải thích]
-const quizSet=(g,a)=>reg(a.map(([q,o,k,why],i)=>({id:g+i,long:1,ip:1,q,o:o.map((t,j)=>"ABCD"[j]+". "+t),k,why})));
+const quizSet=(g,a)=>reg(a.map(([q,o,k,why,say],i)=>({id:g+i,say,long:1,ip:1,q,o:o.map((t,j)=>"ABCD"[j]+". "+t),k,why})));
 const quickStep=(qs,act)=>({k:"Quick check",m:3,say:["Five questions. Show A, B, C or D."],act,x:`<div>${qs.map(pick).join("")}</div>`});
 // Bảng phân bố thời gian của tiết p
 const plan=(id,p)=>{const a=LESSONS[id].sections.filter(s=>s.p==p);return `<div class="box plan"><h3>Period ${p}: ${a.reduce((t,s)=>t+s.min,0)} minutes</h3><ol>${a.map(s=>`<li><a href="#${id}-${s.id}">${s.nav}</a><b>${s.min}’</b></li>`).join("")}</ol></div>`};

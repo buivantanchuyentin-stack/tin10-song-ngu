@@ -170,3 +170,11 @@ code,.code,.py{font-family:ui-monospace,Menlo,Consolas,monospace}
 /* Bài 17: các biến đang có trong bộ nhớ, bảng từ khóa */
 .mem{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px;border-top:2px solid #36467a;background:#182449;font-size:17px}.mem>span{font:500 14px Lexend,sans-serif}.mem>div{display:flex;border-radius:8px;overflow:hidden;background:#e0a45c;color:#101a3a;max-width:100%}.mem b{background:#fff;color:#1746c4;padding:5px 10px}.mem code{padding:5px 12px;font-weight:700;overflow-wrap:anywhere}
 .tt.keys{display:flex;flex-wrap:wrap;font-size:17px}
+/* Bài 18 đến 21: bảng theo dõi vòng lặp, chương trình trong trò chơi, thụt lề trong vở */
+.wide{overflow-x:auto;max-width:100%}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px;align-items:start}.loop .cmp td,.loop .cmp th{padding:7px 14px 7px 0}.loop .cmp code{white-space:pre-wrap;overflow-wrap:anywhere}.loop .last td{font-weight:700;color:var(--hot)}
+.nb code{white-space:pre-wrap}.pin[hidden]{display:none}.pin>code{white-space:nowrap}
+.cmd code.ml{font-size:clamp(15px,1.45vw,19px);text-align:left;line-height:1.35}
+.rob>.code{margin-bottom:10px;font-size:clamp(15px,1.5vw,19px)}.rob>.code b{color:#ffd43a}
+@media(max-width:900px){.loop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cmd code.ml{font-size:13px}.rob>.code{font-size:14px;padding:8px 12px}}

@@ -1,0 +1,27 @@
+// Trò khởi động Bài 18: "Teach the robot to ask!" Người máy hỏi, mèo gõ câu trả lời. Lệnh trên thẻ được chạy thật.
+const GAME18=(()=>{
+const MONO="ui-monospace,Menlo,Consolas,monospace";
+// Hai ô bên dưới người máy: mèo gõ gì, và người máy đang nhớ gì
+const bar=(y,k,v,c)=>`<rect x="10" y="${y}" width="280" height="46" rx="10" fill="${c}"/><text x="22" y="${y+29}" font-size="16" font-weight="700" font-family="Lexend,sans-serif" fill="#101a3a">${k}</text><rect x="118" y="${y+6}" width="164" height="34" rx="6" fill="#fff"/><text x="200" y="${y+29}" font-size="${Math.min(19,Math.floor(255/Math.max(1,[...v].length)))}" font-weight="700" text-anchor="middle" font-family="${MONO}" fill="#1746c4">${esc(v)}</text>`;
+const art=(m,t)=>`<svg viewBox="0 0 300 266" role="img" aria-label="${at(`Người máy: ${t.err||t.out.join(" ")||"im lặng"}. Mèo gõ: ${t.typed||"chưa gõ"}. Bộ nhớ: ${t.mem||"trống"}`)}">${robotArt(m,t.err||t.out,t.err)}${bar(156,"I type:",t.typed,"#ffd43a")}${bar(210,"Memory:",t.mem,"#e0a45c")}</svg>`;
+const see=(J,r,env)=>({out:r.out.slice(-3),err:r.err?r.err.split(":")[0]:"",typed:r.used?J.typed[0]:J.was||"",mem:J.v&&env.has(J.v)?`${J.v}: ${PY.show(env.get(J.v))}`:""});
+const exec=(c,J)=>{const env=new Map();PY.file(J.pre||"",env);return see(J,PY.shell(c,env,J.typed||[]),env)};
+const JOBS=[
+{q:"Hello! The robot does not know my name. Let it ask me!",a:"Which command asks and waits?",vi:"Người máy phải <b>hỏi tên</b>, rồi <b>chờ mèo gõ</b> và nhớ câu trả lời.",v:"name",typed:["Cat"],k:"b",
+ o:[["a",'name = "Your name?"',"It does not ask me. It only keeps the text."],["b",'name = input("Your name? ")'],["c",'name = print("Your name? ")',"It asks, but it does not wait for me!"],["d","input = name","The robot looks for name. It finds nothing."]],ok:"It asks. I type Cat. Now it knows my name!",say:"The robot asks. You type. It remembers."},
+{q:"The robot knows my name now. It must say: Hello Cat!",a:"Which command is right?",vi:"Màn hình phải hiện <b>Hello Cat</b>. Tên của mèo đang nằm trong biến <b>name</b>.",v:"name",was:"Cat",pre:'name = "Cat"',k:"d",
+ o:[["a",'print("Hello name")',"My name is not name! Look at the quotes."],["b","print(Hello, name)","Hello is text. It needs quotes."],["c",'input("Hello", name)',"This command asks. We want to show."],["d",'print("Hello", name)']],ok:"Hello Cat! What a nice robot!",say:"Print shows text and values on the screen."},
+{q:"I have fish. I typed 3. I want 2 more. Show me 5!",a:"Which command shows 5?",vi:"Mèo đã gõ 3, nhưng người máy nhớ nó là <b>chữ '3'</b>. Chọn lệnh để hiện ra số <b>5</b>.",v:"fish",was:"3",pre:'fish = "3"',k:"c",
+ o:[["a","print(fish + 2)","This 3 is text. Text plus a number? No!"],["b",'print(fish + "2")',"32 fish? I will be very fat!"],["c","print(int(fish) + 2)"],["d",'print("fish + 2")',"Look at the quotes! It is only text."]],ok:"Five fish! Now it is a number.",say:"What you type is always text. Change it to a number."},
+{q:"I drink 1.5 cups of milk. I type 1.5. Make it a number!",a:"Which command is right?",vi:"Số <b>1.5</b> có dấu chấm. Chọn lệnh để người máy nhớ nó là <b>số</b>, không phải chữ.",v:"milk",typed:["1.5"],k:"a",
+ o:[["a",'milk = float(input("Milk? "))'],["b",'milk = int(input("Milk? "))',"An integer has no point. The robot is angry!"],["c",'milk = input("Milk? ")',"Look at the memory. It is still text."],["d",'milk = float("Milk? ")',"The robot did not ask me!"]],ok:"1.5 cups of milk. Yummy!",say:"Use int for whole numbers. Use float for numbers with a point."},
+{q:"The robot has my milk. What type of data is it? Ask!",a:"Which command shows the type?",vi:"Hỏi người máy xem giá trị trong biến <b>milk</b> thuộc <b>kiểu dữ liệu</b> nào.",v:"milk",was:"1.5",pre:"milk = 1.5",k:"b",
+ o:[["a","print(milk)","This is the value. I want the type."],["b","print(type(milk))"],["c",'print("type")',"It only says the word type."],["d","type = milk","Nothing is on the screen."]],ok:"It says float. This is the type!",say:"The type command tells us the data type."},
+{q:"Is 10 bigger than 5? The robot can say True or False!",a:"Which command says True?",vi:"Người máy biết trả lời đúng hay sai. Chọn lệnh để màn hình hiện <b>True</b>.",k:"d",
+ o:[["a",'print("10 > 5")',"Quotes again! It is only text."],["b","print(10 < 5)","False? But 10 is bigger!"],["c","print(10 + 5)","15 is right, but I asked a question."],["d","print(10 > 5)"]],ok:"True! The robot is very smart!",say:"True and False are data, too."}];
+JOBS.forEach(J=>{const env=new Map(),r=PY.file(J.pre||"",env);J.s=see(J,r,env)});
+const cov=g=>cover(g,FACES.cat+art("good",{out:["Your name?"],err:"",typed:"Cat",mem:"name: 'Cat'"}),["Teach the robot to ask!","Chọn đúng lệnh để người máy biết hỏi, biết nhớ và biết trả lời. Chơi xong, em biết hôm nay học bài gì."],["Listen to the cat.","Think. Read the four cards.","Tap the right card."],"Mèo giao việc, em bấm vào một trong bốn thẻ. Người máy làm đúng y như thẻ đó, chọn sai cũng làm theo! Có 6 nhiệm vụ. Đúng được 1 điểm, sai thì đến lượt đội kia.");
+return cmdGame({el:"#net18",key:"t18",goal:"Teach the robot to ask!",title:"Ask me, robot",lesson:"Input and output commands",jobs:JOBS,exec,art,cover:cov,
+end:[["The robot asks. I type.","Input"],["The robot shows the answer.","Output"],["We change text to a number.","Type conversion"],["We ask: what type is it?","Data type"],["It is True or False.","Boolean"]],
+endVi:"Người máy hỏi và chờ em gõ là <b>lệnh vào</b>, người máy hiện câu trả lời là <b>lệnh ra</b>. Hôm nay ta học bài này."});
+})();

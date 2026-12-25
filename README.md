@@ -1,6 +1,6 @@
 # Tin 10 song ngữ
 
-Website bài giảng Tin học 10 bằng tiếng Anh đơn giản, có phiên âm và lời giảng cho thầy cô. Đã có Bài 1, 4, 8, 16 và 17.
+Website bài giảng Tin học 10 bằng tiếng Anh đơn giản, có phiên âm và lời giảng cho thầy cô. Đã có Bài 1, 4, 8 và các bài từ 16 đến 21.
 
 Mở `index.html` bằng trình duyệt là dùng được, không cần cài đặt.
 
