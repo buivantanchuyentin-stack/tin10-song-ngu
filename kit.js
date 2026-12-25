@@ -12,7 +12,7 @@ const line=([en])=>`<div class="ln">${spk(en)}<div>${bi(en)}</div></div>`;
 const say=(rows,note="")=>`<details class="say" open><summary>Lời giảng cho thầy cô</summary>${note?`<p style="margin:0 0 14px">${note}</p>`:""}<div class="lines">${rows.map(line).join("")}</div></details>`;
 const word=([en,tr,near,ex])=>`<div class="word">${spk(en+". "+ex)}<div><div class="h"><h3>${en}</h3><span class="ipa">${tr}</span></div><p class="near">Đọc gần giống: ${near}</p>${bi(ex)}</div></div>`;
 // Câu hỏi chọn: {id,q,vi,o:[lựa chọn],k:đáp án đúng,why}
-const pick=x=>`<div class="q${x.long?" long":""}" data-q="${x.id}"><div>${bi(x.q,x.say)}</div><div class="row">${x.o.map((o,i)=>`<button data-pick="${x.id}" data-i="${i}" aria-pressed="false">${o}${x.ip&&!o.includes("<code>")?ph(o.slice(3)):""}</button>`).join("")}</div><p class="fb" role="status" hidden></p></div>`;
+const pick=x=>`<div class="q${x.long?" long":""}" data-q="${x.id}"><div>${bi(x.q,x.say)}</div><div class="row">${x.o.map((o,i)=>`<button data-pick="${x.id}" data-i="${i}" aria-pressed="false">${x.o.length==4&&!x.ip?`<b class="ltr">${"ABCD"[i]}.</b> `:""}${o}${x.ip&&!o.includes("<code>")?ph(o.slice(3)):""}</button>`).join("")}</div><p class="fb" role="status" hidden></p></div>`;
 const num=x=>`<div class="q" data-q="${x.id}"><label for="${x.id}"><span>${x.q}</span>${x.say===0?"":ph(x.q,x.say)}</label><input id="${x.id}" data-num="${x.id}" inputmode="decimal" autocomplete="off" placeholder="?"><p class="fb" role="status" hidden></p></div>`;
 const Q={};const reg=a=>(a.forEach(x=>Q[x.id]=x),a);
 // Điểm luyện tập: cần #score và #redo

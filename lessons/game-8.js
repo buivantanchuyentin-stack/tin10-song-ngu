@@ -34,7 +34,7 @@ const view=g=>{const J=JOBS[g.c];
  const won=g.st=="won";
  const panel=won?`<div class="now1"><div><p class="big">${J.say}</p>${ph(J.say)}</div><button class="go xl" data-g="next">${g.c<3?"Next":"What did we do?"}</button></div>`
  :`<div class="now1 lit"><div><p class="big">${J.a} Tap!</p>${ph(J.a+" Tap!")}</div>${guide(J.vi)}</div>`;
- return{skip:won?"":"Skip",at:won?4:g.out.length?3:2,step:`Game ${g.c+1} of 4`,live:!won,part:g.c+won,html:`${panel}<div class="wall w4">${J.o.map(([p,n])=>{const o=g.out.includes(p),y=won&&p==J.k;return`<button class="sus${o||won&&!y?" free":""}${y?" thief":""}" data-g="w-${p}"><span class="pic">${PIC[p]}${o?"<em>NO</em>":y?"<em>YES!</em>":""}</span><b>${n}</b>${ph(n)}</button>`}).join("")}</div>`}};
+ return{skip:won?"":"Skip",at:won?4:g.out.length?3:2,step:`Game ${g.c+1} of 4`,live:!won,part:g.c+won,html:`${panel}<div class="wall w4">${J.o.map(([p,n],i)=>{const o=g.out.includes(p),y=won&&p==J.k;return`<button class="sus${o||won&&!y?" free":""}${y?" thief":""}" data-g="w-${p}"><i class="abc">${"ABCD"[i]}</i><span class="pic">${PIC[p]}${o?"<em>NO</em>":y?"<em>YES!</em>":""}</span><b>${n}</b>${ph(n)}</button>`}).join("")}</div>`}};
 const act=(a,g)=>{const J=JOBS[g.c];
  if(a=="next"||a=="skip"){if(g.c<3){g.c++;g.st="play";g.out=[];g.m=["cat",JOBS[g.c].q];snd("pop");return 0}g.st="end";return 1}
  if(g.st=="won")return 0;

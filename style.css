@@ -178,3 +178,8 @@ code,.code,.py{font-family:ui-monospace,Menlo,Consolas,monospace}
 .rob>.code{margin-bottom:10px;font-size:clamp(15px,1.5vw,19px)}.rob>.code b{color:#ffd43a}
 @media(max-width:900px){.loop{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.cmd code.ml{font-size:13px}.rob>.code{font-size:14px;padding:8px 12px}}
+/* Chữ A, B, C, D ở góc các thẻ đáp án trong trò chơi */
+.sus:has(.abc){position:relative}
+.abc{position:absolute;left:-8px;top:-14px;z-index:1;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#101a3a;color:#fff;border:3px solid #fff;font:normal 18px/1 "Paytone One",Lexend,sans-serif}
+@media(min-width:481px){.cmd:has(.abc){padding-inline:26px}}
+@media(max-width:480px){.abc{left:-5px;top:-12px;width:30px;height:30px;font-size:15px}.cmd:has(.abc){padding-top:20px}}

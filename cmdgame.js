@@ -17,8 +17,8 @@ const view=g=>{const J=JOBS[g.c];
  const won=g.st=="won",bad=g.scr&&!won&&!J.seq||g.oops;
  const panel=won?`<div class="now1"><div><p class="big">${J.say}</p>${ph(J.say)}</div><button class="go xl" data-g="next">${g.c<LAST?"Next":"What did we do?"}</button></div>`
  :`<div class="now1 lit"><div><p class="big">${J.a} Tap!</p>${ph(J.a+" Tap!")}</div>${guide(J.vi)}</div>`;
- const cards=J.o.map(([k,t])=>{const x=g.out.includes(k),y=won&&!J.seq&&k==J.k,n=g.done.indexOf(k)+1,p=o.pic?.(J,k);
-  return`<button class="cmd${x||won&&!y&&!J.seq?" free":""}${y||n?" yes":""}" data-g="w-${k}">${p?`${p}<b>${t}</b>`:`<code${t.includes("\n")?' class="ml"':""}>${esc(t)}</code>`}${J.mute==1||J.mute?.includes?.(k)?"":ph(t)}${x?"<em>NO</em>":y?"<em>YES!</em>":n?`<em>${n}</em>`:""}</button>`}).join("");
+ const cards=J.o.map(([k,t],i)=>{const x=g.out.includes(k),y=won&&!J.seq&&k==J.k,n=g.done.indexOf(k)+1,p=o.pic?.(J,k);
+  return`<button class="cmd${x||won&&!y&&!J.seq?" free":""}${y||n?" yes":""}" data-g="w-${k}"><i class="abc">${"ABCD"[i]}</i>${p?`${p}<b>${t}</b>`:`<code${t.includes("\n")?' class="ml"':""}>${esc(t)}</code>`}${J.mute==1||J.mute?.includes?.(k)?"":ph(t)}${x?"<em>NO</em>":y?"<em>YES!</em>":n?`<em>${n}</em>`:""}</button>`}).join("");
  return{skip:won?"":"Skip",at:won?4:g.out.length||g.done.length?3:2,step:`Mission ${g.c+1} of ${LAST+1}`,live:!won,part:Math.floor((g.c+won)*5/(LAST+1)),
   html:`<div class="lab"><div class="rob">${J.prog?`<pre class="code">${esc(J.prog).replace("____",won?`<b>${esc(code(J,J.k))}</b>`:"<b>____</b>")}</pre>`:""}${o.art(won?"good":bad?"bad":J.nap&&!g.scr?"nap":"wait",g.scr||J.s,J,won)}</div><div class="stk">${panel}<div class="cmds">${cards}</div></div></div>`}};
 // Trên điện thoại: kéo màn hình về chỗ mèo và người máy để thấy lệnh vừa chạy ra sao
