@@ -2,7 +2,7 @@
 const LESSONS={},S={a:{}},$=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const at=s=>s.replace(/"/g,"&quot;");
-const spk=t=>`<button class="spk" data-say="${at(t).replace(/_+/g,"…")}" aria-label="Nghe: ${at(t)}">${ICON}</button>`;
+const spk=t=>`<button class="spk" data-say="${at(ops(t)).replace(/_+/g,"…")}" aria-label="Nghe: ${at(t)}">${ICON}</button>`;
 // Dưới mỗi câu tiếng Anh là phiên âm, không dịch nghĩa. say: cách đọc riêng khi cần (ví dụ số nhị phân).
 const plain=t=>String(t).replace(/<br>/g," ").replace(/<\/?[a-z][^>]*>/gi,"");
 // Chữ cái A đọc là /eɪ/, khác mạo từ "a"; dấu hai chấm sau nguyên âm dài dễ nhầm với dấu kéo dài nên đổi thành dấu phẩy
