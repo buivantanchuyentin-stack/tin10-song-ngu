@@ -27,7 +27,7 @@ const JOBS=[
 {q:"The box has 5 fish. I eat 2 fish. Now fix the box!",a:"Which command changes the box?",vi:"Hộp đang có 5, mèo ăn mất 2. Chọn lệnh để <b>số trong hộp</b> đổi thành 3.",names:["fish"],pre:"fish = 5",fish:1,k:"d",
  o:[["a","fish - 2","The answer is 3. But look! The box still has 5."],["b","fish = 2","Only 2? Where is my other fish?"],["c","fish = 2 - fish","Minus 3 fish? That is scary!"],["d","fish = fish - 2"]],ok:"Now the box has 3 fish!",say:"The value in a variable can change."},
 {q:"11 fish for 3 cats. How many for one cat? Do not cut the fish!",a:"Which command is right?",vi:"Chia 11 con cá cho 3 con mèo, <b>không được cắt cá</b>. Mỗi con mèo được mấy con?",names:["one"],fish:1,k:"a",
- o:[["a","one = 11 // 3"],["b","one = 11 / 3","Oh no! You cut my fish!"],["c","one = 11 % 3","This is the rest. 2 fish are left."],["d","one = 11 * 3","33 fish for me? I love it! But no."]],ok:"3 fish for every cat!",say:"Two slashes give a whole number."},
+ o:[["a","one = 11 // 3"],["b","one = 11 / 3","Oh no! You cut my fish!"],["c","one = 11 % 3","2 fish are left. But how many for one cat?"],["d","one = 11 * 3","33 fish for me? I love it! But no."]],ok:"3 fish for every cat!",say:"Two slashes: share, but do not cut."},
 {q:"I am so happy! Put a big laugh in the box: hahaha!",a:"Which command says ha three times?",vi:"Trong hộp phải có chữ <b>hahaha</b>. Nhìn kĩ dấu nháy và dấu phép toán.",names:["laugh"],k:"c",
  o:[["a",'laugh = "ha" + 3',"Text plus a number? Python says no!"],["b",'laugh = "ha * 3"',"Look at the quotes! It is only text."],["c",'laugh = "ha" * 3'],["d","laugh = ha * 3","No quotes! Python does not know ha."]],ok:"Hahaha! So funny!",say:"Text star 3: we say it three times."},
 {q:"Oh no! I have cheese, and the mouse has fish. Swap them!",a:"Which command is right?",vi:"Mèo thích cá, chuột thích phô mai, nhưng hai hộp bị để nhầm. Chọn lệnh <b>đổi chỗ</b> hai hộp.",names:["cat","mouse"],pre:'cat = "cheese"\nmouse = "fish"',k:"b",
@@ -35,6 +35,6 @@ const JOBS=[
 JOBS.forEach(J=>J.s=(({env,r})=>see(J,r,env))((()=>{const env=new Map(),r=PY.file(J.pre||"",env);return{env,r}})()));
 const cov=g=>cover(g,FACES.cat+art("good",{out:"",err:"",box:[["fish","5"]]},{names:["fish"],fish:1}),["Help the cat with the boxes!","Chọn đúng lệnh để cất cá, chia cá và đổi chỗ các hộp. Chơi xong, em biết hôm nay học bài gì."],["Listen to the cat.","Think. Read the four cards.","Tap the right card."],"Mèo giao việc, em bấm vào một trong bốn thẻ. Người máy làm đúng y như thẻ đó, chọn sai cũng làm theo! Có 6 nhiệm vụ. Đúng được 1 điểm, sai thì đến lượt đội kia.");
 return cmdGame({el:"#net17",key:"t17",goal:"Help the cat with the boxes!",title:"Cat and boxes",lesson:LESSON,jobs:JOBS,exec,art,cover:cov,
-end:[["The box has a name.","Variable"],["We put 5 in the box.","Assignment statement"],["We cannot use the word if.","Keyword"],["We share 11 fish.","Quotient"],["We say ha three times.","String"]],
+end:[["The box has a name.","Variable"],["We put 5 in the box.","Assignment statement"],["We cannot use the word if.","Keyword"],["We share, but do not cut.","Integer division"],["We say ha three times.","String"]],
 endVi:"Mỗi chiếc hộp là một <b>biến</b>, mỗi lần cất đồ vào hộp là một <b>lệnh gán</b>. Hôm nay ta học bài này."});
 })();

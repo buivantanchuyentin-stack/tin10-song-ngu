@@ -1,5 +1,10 @@
 // Bảng phiên âm Anh - Anh (cùng kiểu với tài liệu tập huấn). Thêm từ mới cho bài sau: "từ phiên_âm".
-const IPA={};`task tɑːsk
+const IPA={};`modulo ˈmɒdjʊləʊ
+candy ˈkændi
+candies ˈkændiz
+cakes keɪks
+full fʊl
+task tɑːsk
 fixed fɪkst
 match mætʃ
 largest ˈlɑːdʒɪst
@@ -729,7 +734,7 @@ disk dɪsk
 displays dɪˈspleɪz
 divide dɪˈvaɪd
 divided dɪˈvaɪdɪd
-division dɪˈvɪʒn
+division dɪˈvɪʒən
 do duː
 does dʌz
 don't dəʊnt

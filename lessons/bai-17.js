@@ -25,11 +25,20 @@ const E2=quizSet("s2",[
 ["Why is the name my cat wrong?",["It is too short.","It has a space.","It has a cat.","It has no number."],1,"A name has no spaces."],
 ["Which name is easy to understand?",["score","x9x9","zzz","aaa1"],0,"A good name tells us about the value."]]);
 const E3=quizSet("s3",[
-["10 // 3 is ___.",["3","1","3.3","30"],0,"It is the quotient, a whole number."],
-["10 % 3 is ___.",["3","1","0","13"],1,"3 times 3 is 9. The remainder is 1."],
-["2 ** 3 is ___.",["6","5","8","23"],2,"2 × 2 × 2 = 8."],
-["Which sign gives the remainder?",["The sign +","The sign //","The sign **","The sign %"],3,"Example: 7 % 2 is 1."],
+["7 / 2 is ___.",["3","1","3.5","14"],2,"Division: we can cut."],
+["10 // 3 is ___.",["3","1","3.3","30"],0,"Integer division: we do not cut."],
+["10 % 3 is ___.",["3","1","0","13"],1,"Modulo: 1 is left."],
+["Which sign tells us what is left?",["The sign +","The sign //","The sign **","The sign %"],3,"Example: 7 % 2 is 1."],
 ["What goes first in 2 + 3 * 4?",["3 * 4","2 + 3","2 + 4","4 + 2"],0,"It is the same in math."]]);
+// Ba phép chia: tên, phiên âm và nghĩa theo bảng ghi nhớ của thầy cô
+const DIV=[
+["Division","/dɪˈvɪʒən/","đi-VI-giần","Share all. We can cut.","/","7 / 2","3.5","Chia thông thường"],
+["Integer division","/ˈɪntɪdʒər dɪˈvɪʒən/","ÍN-ti-giờ đi-VI-giần","Share. Do not cut.","//","7 // 2","3","Chia lấy phần nguyên"],
+["Modulo operation","/ˈmɒdjʊləʊ ˌɒpəˈreɪʃən/","MO-điu-lâu","What is left?","%","7 % 2","1","Chia lấy phần dư"]];
+const SIGN=reg([["9 candies, 2 friends. Do not cut. How many for one friend?",1,"9 // 2 is 4."],["9 candies, 2 friends. How many are left?",2,"9 % 2 is 1."],["5 cakes, 2 friends. We can cut. How many for one friend?",0,"5 / 2 is 2.5."],["We have 130 minutes. How many full hours?",1,"130 // 60 is 2."],["How many minutes are left?",2,"130 % 60 is 10."]].map(([q,k,why],i)=>({id:"dv"+i,q,o:["/","//","%"],k,why})));
+// Hình chia 7 viên kẹo cho 2 bạn. k: 0 được cắt, 1 không cắt, 2 còn lại mấy viên
+const CANDY=(x,y,half,dim)=>`<g transform="translate(${x} ${y}) scale(.84)" opacity="${dim?.3:1}">${half?"":'<path d="M9 0l13-8v16z" fill="#ff9c8a"/>'}<path d="M-9 0l-13-8v16z" fill="#ff9c8a"/>${half?'<path d="M0-11a11 11 0 0 0 0 22z" fill="#d92a14"/>':'<circle r="11" fill="#d92a14"/>'}</g>`;
+const share=k=>`<svg viewBox="0 0 300 170" role="img" aria-label="${["Mỗi bạn được 3 viên rưỡi","Mỗi bạn được 3 viên, còn 1 viên không chia","Còn lại 1 viên"][k]}" style="width:100%;max-width:320px">${[0,1].map(i=>`<g transform="translate(${i*150} 0)" opacity="${k==2?.35:1}"><rect x="8" y="6" width="134" height="${k?104:158}" rx="14" fill="#fff" stroke="#1746c4" stroke-width="3"/><circle cx="34" cy="34" r="17" fill="#ffd43a"/><circle cx="28" cy="31" r="2.5" fill="#101a3a"/><circle cx="40" cy="31" r="2.5" fill="#101a3a"/><path d="M27 39q7 7 14 0" stroke="#101a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>${[0,1,2].map(n=>CANDY(32+n*43,82)).join("")}${k?"":CANDY(80,130,1)}</g>`).join("")}${k?`<rect x="118" y="118" width="64" height="46" rx="12" fill="${k==2?"#ffd43a":"none"}" stroke="${k==2?"#101a3a":"#8c9bd0"}" stroke-width="3" ${k==2?"":'stroke-dasharray="6 5"'}/>${CANDY(150,141,0,k==1)}`:""}</svg>`;
 const E4=quizSet("s4",[
 ['"sun" + "flower" is ___.',["flowersun","sun","sunflower","an error"],2,"The sign + joins two strings."],
 ['"ha" * 3 is ___.',["ha3","hahaha","haha","an error"],1,"We say it three times."],
@@ -41,7 +50,7 @@ const NB={ // Nội dung học sinh ghi vở. t: tên bài, h: mục lớn, s: m
 "tu-khoa":[["t","Lesson 17. Variables and assignment statements"],["p","Key words: variable, assignment statement, identifier, keyword, quotient, remainder, power, string concatenation."]],
 "bien":[["h","1. Variables and assignment statements"],["p","A variable is a name for a place in memory. The value can change."],["p","An assignment statement makes a variable:"],...c("&lt;variable&gt; = &lt;value&gt;","&lt;variable&gt; = &lt;expression&gt;"),["p","Python finds the right side first."],["p","Many variables at once:"],...c("a, b = 2, 3","x = y = 10")],
 "ten-bien":[["s","Rules for names"],["p","Use letters, numbers and the underscore _."],["p","Do not start with a number. No spaces."],["p","Big and small letters are different."],["p","Choose a name with a meaning. Example: score."]],
-"so":[["h","2. Operators"],["s","a) Numbers"],...c("+  -  *  /"),["p","Quotient, a whole number:"],...c("10 // 3 → 3"),["p","Remainder:"],...c("10 % 3 → 1"),["p","Power:"],...c("2 ** 3 → 8"),["p","Order: brackets, power, then × and ÷, then + and −."]],
+"so":[["h","2. Operators"],["s","a) Numbers"],...c("+  -  *"),["p","Division. We can cut:"],...c("7 / 2 → 3.5"),["p","Integer division. Do not cut:"],...c("7 // 2 → 3"),["p","Modulo. What is left?"],...c("7 % 2 → 1"),["p","Power:"],...c("2 ** 3 → 8"),["p","Order: brackets, power, then × and ÷, then + and −."]],
 "xau":[["s","b) Strings"],["p","The sign + joins two strings. This is string concatenation:"],...c('"Hà Nội" + "Việt Nam" → "Hà NộiViệt Nam"'),["p","The star says it many times:"],...c('"ha" * 3 → "hahaha"')],
 "tu-khoa-python":[["h","3. Keywords"],["p","Keywords are special words in Python. Do not use them for names."],["p","Examples: if, else, for, while, and, or, not, def, return, True, False."]],
 "luyen-tap":[["h","Practice"],...c("R = 4","C = 2 * 3.14 * R","S = 3.14 * R ** 2"),["p","The name 123a is wrong. It starts with a number."]],
@@ -49,7 +58,7 @@ const NB={ // Nội dung học sinh ghi vở. t: tên bài, h: mục lớn, s: m
 const nb=id=>note(NB[id]);
 const box=(h,...t)=>`<div class="box"><h3>${h}</h3>${t.map(x=>bi(x)).join("")}</div>`;
 const code=t=>`<pre class="code">${t}</pre>`;
-const OPS=[["+","Add","7 + 2","9"],["-","Take away","7 - 2","5"],["*","Times","7 * 2","14"],["/","Divide","7 / 2","3.5"],["//","Quotient","7 // 2","3"],["%","Remainder","7 % 2","1"],["**","Power","7 ** 2","49"]];
+const OPS=[["+","Add","7 + 2","9"],["-","Take away","7 - 2","5"],["*","Times","7 * 2","14"],["/","Division","7 / 2","3.5"],["//","Integer division","7 // 2","3"],["%","Modulo","7 % 2","1"],["**","Power","7 ** 2","49"]];
 const KEYS="False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield".split(" ");
 const CIRCLE=[["Circle",'R = 4\npi = 3.14\nC = 2 * pi * R\nS = pi * R ** 2\nprint("C =", C)\nprint("S =", S)'],["Forget R",'pi = 3.14\nC = 2 * pi * R\nprint("C =", C)'],["Empty",""]];
 const TIME='ss = 684500\nday = ss // 86400\nhour = ss % 86400 // 3600\nminute = ss % 3600 // 60\nsecond = ss % 60\nprint(day, "days", hour, "hours", minute, "minutes", second, "seconds")';
@@ -69,7 +78,7 @@ OPENING,
 {id:"khoi-dong",nav:"Game",p:1,min:7,c:"blue",html:`
 <div class="stk"><h2>Help the cat with the boxes!</h2></div>
 <div id="net17" class="gamebox"></div>
-${say([["The cat has many boxes. It needs your help."],["We have two teams. Listen to the cat."],["Read the four cards. What will the robot do?"],["One, two, three, say it!"],["What did you do? You put things in boxes."],["In Python, a box is a variable."]],"Mục đích: học sinh gặp trước các ý của bài bằng lệnh Python thật, rồi mới học tên gọi. Mỗi chiếc hộp là một biến. Người máy chạy đúng lệnh được chọn, nên chọn sai cũng thấy ngay chiếc hộp bị sai ra sao. Cách chơi: bấm PLAY, có 6 nhiệm vụ, mỗi nhiệm vụ khoảng một phút. Cho cả đội đoán trong hộp sẽ có gì rồi mới bấm. Đúng được 1 điểm, sai thì đến lượt đội kia. Đáp án: 1. <code>fish = 5</code> (lệnh gán); 2. <code>fish2 = 5</code> (quy tắc đặt tên, từ khóa); 3. <code>fish = fish - 2</code> (giá trị của biến thay đổi); 4. <code>one = 11 // 3</code> (chia lấy phần nguyên); 5. <code>laugh = &quot;ha&quot; * 3</code> (lặp xâu); 6. <code>cat, mouse = mouse, cat</code> (gán đồng thời). Lời nhắc tiếng Việt tắt được bằng nút “Hướng dẫn”.")}`},
+${say([["The cat has many boxes. It needs your help."],["We have two teams. Listen to the cat."],["Read the four cards. What will the robot do?"],["One, two, three, say it!"],["What did you do? You put things in boxes."],["In Python, a box is a variable."]],"Mục đích: học sinh gặp trước các ý của bài bằng lệnh Python thật, rồi mới học tên gọi. Mỗi chiếc hộp là một biến. Người máy chạy đúng lệnh được chọn, nên chọn sai cũng thấy ngay chiếc hộp bị sai ra sao. Cách chơi: bấm PLAY, có 6 nhiệm vụ, mỗi nhiệm vụ khoảng một phút. Cho cả đội đoán trong hộp sẽ có gì rồi mới bấm. Đúng được 1 điểm, sai thì đến lượt đội kia. Đáp án: 1. <code>fish = 5</code> (lệnh gán); 2. <code>fish2 = 5</code> (quy tắc đặt tên, từ khóa); 3. <code>fish = fish - 2</code> (giá trị của biến thay đổi); 4. <code>one = 11 // 3</code> (integer division, chia lấy phần nguyên); 5. <code>laugh = &quot;ha&quot; * 3</code> (lặp xâu); 6. <code>cat, mouse = mouse, cat</code> (gán đồng thời). Lời nhắc tiếng Việt tắt được bằng nút “Hướng dẫn”.")}`},
 
 {id:"tu-khoa",nav:"Title and key words",p:1,min:4,c:"",html:`
 <h2>Open your notebooks</h2>
@@ -104,14 +113,18 @@ ${steps([
 {k:"Check",m:2,say:["Close your notebooks. What is a variable?","Give me one good name and one wrong name."],act:"Mời hai em chưa phát biểu trả lời.",ans:["A variable is a name for a value.","My_cat is good. My cat is wrong."]},
 {k:"Homework",m:2,say:["At home, make three variables about you. Print them."],act:"Học sinh làm trên máy hoặc viết vào vở rồi tự đoán kết quả.",x:`<div class="box">${bi("Example: my name, my age, my class.")}${code('name = "Nam"\nage = 16\nprint(name, age)')}</div>`}])}`},
 
-{id:"so",nav:"2a. Numbers",p:2,min:12,c:"blue",html:`
+{id:"so",nav:"2a. Numbers",p:2,min:14,c:"blue",html:`
 <h2>2a. Math with variables</h2>
 ${steps([
 backStep("variables"),
-{k:"Check",m:2,say:["Read your homework, please. What are your three variables?"],act:"Gọi hai em. Cả lớp nghe xem tên biến có đúng quy tắc không.",ans:["My variables are name, age and class number."]},
-{k:"Explain",m:4,src:"Hoạt động 2 trong sách, trang 93",say:["We have seven signs for numbers.","Two slashes give the quotient. The percent sign gives the remainder.","Two stars give the power."],act:"Đọc từng hàng, cả lớp nói kết quả trước khi thầy cô chỉ vào. // là chia lấy phần nguyên, % là chia lấy phần dư, ** là lũy thừa. Thứ tự tính: trong ngoặc trước, rồi lũy thừa, rồi * / // %, cuối cùng là + và -. Phép tính có số thực thì kết quả là số thực.",x:`<table class="cmp"><thead><tr><th>${bi("Sign")}</th><th>${bi("Name")}</th><th>${bi("Example")}</th><th>${bi("Answer")}</th></tr></thead><tbody>${OPS.map(r=>`<tr><th><code>${r[0]}</code></th><td>${bi(r[1])}</td><td><code>${r[2]}</code></td><td><code>${r[3]}</code></td></tr>`).join("")}</tbody></table>`},
+{k:"Check",m:1,say:["Read your homework, please. What are your three variables?"],act:"Gọi một em. Cả lớp nghe xem tên biến có đúng quy tắc không.",ans:["My variables are name, age and class number."]},
+{k:"Do",m:2,say:["I have 7 candies. I have 2 friends. Let’s share!","How many for one friend?","How many are left?"],act:"Mời hai em lên bảng, chia thật 7 viên kẹo (hoặc 7 viên phấn). Mỗi em được 3 viên, còn 1 viên trên tay thầy cô. Hỏi tiếp: “Can we cut it?”. Nếu cắt đôi, mỗi em được 3.5. Ba câu trả lời 3.5, 3 và 1 chính là ba phép tính sắp học.",ans:["Three for one friend.","One candy is left.","We can cut it. Now it is 3.5."]},
+{k:"Explain",m:3,src:"Ba phép chia trong lập trình",say:["One slash is division. Share all. We can cut.","Two slashes are integer division. Do not cut.","The percent sign is modulo. What is left?"],act:"Chỉ vào từng hình, cả lớp nói: “Share all.”, “Do not cut.”, “What is left?”. Tên gọi khác: integer division còn gọi là floor division, modulo còn gọi là modulus operator. Kết quả của // là thương (quotient), của % là số dư (remainder), hai từ trong bảng từ khóa đầu bài. Các phép còn lại xem nhanh ở bảng dưới. Thứ tự tính: trong ngoặc, lũy thừa, rồi * / // %, cuối cùng là + và -.",x:`<div class="three">${DIV.map((x,k)=>`<div class="box">${share(k)}<h3>${x[0]}</h3><span class="ph">${x[1]}</span>${code(x[5]+" = "+x[6])}${bi(x[3])}</div>`).join("")}</div>
+<h3>Quick memory table</h3><table class="cmp"><thead><tr><th>${bi("Sign")}</th><th>${bi("English")}</th><th>Tiếng Việt</th></tr></thead><tbody>${DIV.map(x=>`<tr><th><code>${x[4]}</code></th><td><div style="display:flex;gap:10px;align-items:center">${spk(x[0].replace(" operation",""))}<div><p>${x[0].replace(" operation","")}</p><span class="ph">${x[1].replace(" ˌɒpəˈreɪʃən","")}</span></div></div></td><td>${x[7]}</td></tr>`).join("")}</tbody></table>
+<h3>All the signs</h3><table class="cmp"><thead><tr><th>${bi("Sign")}</th><th>${bi("Name")}</th><th>${bi("Example")}</th><th>${bi("Answer")}</th></tr></thead><tbody>${OPS.map(r=>`<tr><th><code>${r[0]}</code></th><td>${bi(r[1])}</td><td><code>${r[2]}</code></td><td><code>${r[3]}</code></td></tr>`).join("")}</tbody></table>`},
+{k:"Task",m:2,say:["Which sign do we need?","Show one finger, two fingers or three fingers."],act:"Một ngón là /, hai ngón là //, ba ngón là %. Hai câu cuối chuẩn bị cho bài đổi giây ra ngày, giờ, phút ở phần bài về nhà.",x:`<div>${SIGN.map(pick).join("")}</div>`,ans:["Two slashes. We do not cut.","The percent sign. It tells us what is left."]},
 {k:"Task",m:2,src:"Câu hỏi 1 mục 2 trong sách, trang 94",say:["Which one is right? Which one is an error?"],act:"Đáp án: biểu thức đầu đúng, kết quả 48 (10 // 2 là 5, 12 trừ 5 là 7, bình phương là 49, trừ 1 là 48). Biểu thức sau lỗi vì thiếu phép toán giữa hai cặp ngoặc; Python báo TypeError. Thêm dấu * ở giữa thì chạy được.",x:shellBox("v3",["(12 - 10//2)**2 - 1","(13 + 45**2)(30//12 - 5/2)"],1),ans:["The first one is 48.","The second one is an error. There is no sign between the brackets."]},
-quickStep(E3,"Câu 2: cho học sinh chia nhẩm 10 cái kẹo cho 3 bạn, còn dư 1.")])}
+quickStep(E3,"Câu 2 và câu 3: chia nhẩm 10 viên kẹo cho 3 bạn, mỗi bạn 3 viên, còn 1 viên.")])}
 ${nb("so")}`},
 
 {id:"xau",nav:"2b. Strings",p:2,min:8,c:"",html:`
@@ -130,13 +143,13 @@ ${steps([
 {k:"Task",m:3,src:"Câu hỏi mục 3 trong sách, trang 95",say:["OK or not OK? Look at the list."],act:"Đáp án: _if, nolocal và true dùng được; global và return là từ khóa. Lưu ý: một số trang giải chỉ ghi hai tên đầu là đúng, nhưng Python phân biệt chữ hoa và chữ thường nên true vẫn hợp lệ, chỉ True mới là từ khóa. Thầy cô có thể gõ thử <code>true = 1</code> vào ô Python. Dù vậy không nên đặt tên dễ nhầm như thế.",x:`<div>${KEYW.map(pick).join("")}</div>`}])}
 ${nb("tu-khoa-python")}`},
 
-{id:"luyen-tap",nav:"Practice",p:2,min:13,c:"",html:`
+{id:"luyen-tap",nav:"Practice",p:2,min:11,c:"",html:`
 <div class="hd"><h2>Practice</h2><p class="m" id="score" aria-live="polite"></p></div>
 ${steps([
-{k:"Task",m:5,src:"Thực hành: chu vi và diện tích hình tròn",say:["R is 4. Find C and S of the circle.","Now change R to 10. Run it again.","How many lines did you change?"],act:"C là chu vi, S là diện tích. Với R = 4: C = 25.12, S = 50.24. Chỉ sửa một dòng là cả chương trình tính lại, đó chính là lợi ích của biến. Với R = 10, Python hiện C = 62.800000000000004 vì máy tính lưu số thực gần đúng. Nút “Forget R” cho thấy lỗi NameError khi dùng biến chưa có giá trị.",x:editBox("ed17",CIRCLE,"circle.py"),ans:["C is 25.12. S is 50.24.","I changed only one line."]},
+{k:"Task",m:4,src:"Thực hành: chu vi và diện tích hình tròn",say:["R is 4. Find C and S of the circle.","Now change R to 10. Run it again.","How many lines did you change?"],act:"C là chu vi, S là diện tích. Với R = 4: C = 25.12, S = 50.24. Chỉ sửa một dòng là cả chương trình tính lại, đó chính là lợi ích của biến. Với R = 10, Python hiện C = 62.800000000000004 vì máy tính lưu số thực gần đúng. Nút “Forget R” cho thấy lỗi NameError khi dùng biến chưa có giá trị.",x:editBox("ed17",CIRCLE,"circle.py"),ans:["C is 25.12. S is 50.24.","I changed only one line."]},
 {k:"Task",m:3,src:"Luyện tập, câu 1 trong sách, trang 96",say:["Find the mistake. Then fix it."],act:"Lỗi ở dòng thứ hai: tên 123a bắt đầu bằng chữ số, Python báo SyntaxError. Sửa thành a123 = x + 1.",x:`${code("x = 1\n123a = x + 1")}${shellBox("v6",[],1)}<div class="row chips">${cmdBtn("v6","x = 1\n123a = x + 1","Ask Python")}</div>`,ans:["The name starts with a number. We can write a123."]},
 {k:"Task",m:3,src:"Luyện tập, câu 2 trong sách, trang 96",say:["What does this command show? Read it aloud. Sing it!"],act:"Đáp án: đồ rê mi ba lần, rồi pha son la si đô hai lần, trên cùng một dòng. Cho cả lớp hát theo cho vui rồi bấm để kiểm tra ở ô phía trên.",x:`<div class="row chips">${cmdBtn("v6",'print("đồ rê mi "*3 + "pha son la si đô "*2)')}</div>`,ans:["It says the first part three times. It says the second part two times."]},
-{k:"Check",m:2,say:["Look at your score. Which question was hard?"],act:"Số ở góc trên tính cả 20 câu kiểm tra nhanh và hai bài chọn tên. Quay lại những câu nhiều em làm sai và cho các em giải thích cho nhau.",ans:["Question 3 was hard. Can you help me?"]}])}
+{k:"Check",m:1,say:["Look at your score. Which question was hard?"],act:"Số ở góc trên tính cả 20 câu kiểm tra nhanh, hai bài chọn tên và bài chọn phép chia. Quay lại những câu nhiều em làm sai và cho các em giải thích cho nhau.",ans:["Question 3 was hard. Can you help me?"]}])}
 <div class="row"><button id="redo">Làm lại từ đầu</button></div>
 ${nb("luyen-tap")}`},
 
@@ -144,7 +157,7 @@ ${nb("luyen-tap")}`},
 <h2>Before you go</h2>
 ${steps([
 {k:"Check",m:2,say:["Say one sentence to your friend."],act:"Cho học sinh nói theo cặp, thầy cô nghe và sửa phát âm hai từ variable, value.",x:`<div class="three">${["A variable has a ___ and a ___.","A name cannot start with ___.","10 % 3 is ___."].map(t=>`<div class="box"><p class="big" style="font-size:24px">${t}</p></div>`).join("")}</div>`},
-{k:"Homework",m:3,src:"Vận dụng, câu 1 và 2 trong sách, trang 96",say:["Write the homework, please.","One day has 86400 seconds. Use the quotient and the remainder.","Great work today. See you next time!"],act:`Câu 1: 684500 giây bằng 7 ngày 22 giờ 8 phút 20 giây. Gợi ý lời giải:${code(TIME)}Câu 2: sau dòng đầu x = 10, y = 7; sau dòng thứ hai x = 7, y = 10. Hai giá trị đổi chỗ cho nhau, giống nhiệm vụ cuối của trò chơi.`,ans:["It is 7 days, 22 hours, 8 minutes and 20 seconds.","Now x is 7 and y is 10. They swap."]}])}
+{k:"Homework",m:3,src:"Vận dụng, câu 1 và 2 trong sách, trang 96",say:["Write the homework, please.","One day has 86400 seconds. Use integer division and modulo.","Great work today. See you next time!"],act:`Câu 1: 684500 giây bằng 7 ngày 22 giờ 8 phút 20 giây. Gợi ý lời giải:${code(TIME)}Câu 2: sau dòng đầu x = 10, y = 7; sau dòng thứ hai x = 7, y = 10. Hai giá trị đổi chỗ cho nhau, giống nhiệm vụ cuối của trò chơi.`,ans:["It is 7 days, 22 hours, 8 minutes and 20 seconds.","Now x is 7 and y is 10. They swap."]}])}
 ${nb("tong-ket")}`},
 
 sheet(17),
@@ -158,6 +171,6 @@ init(){
  $("#plan").innerHTML=plan("bai-17",1)+plan("bai-17",2);
  game(GAME17);
  startPy();
- scoring([...E1,...E2,...E3,...E4,...NAME,...KEYW].map(x=>x.id));
+ scoring([...E1,...E2,...E3,...E4,...NAME,...KEYW,...SIGN].map(x=>x.id));
 }};
 }
