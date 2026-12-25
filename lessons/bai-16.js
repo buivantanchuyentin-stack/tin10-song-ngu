@@ -1,13 +1,13 @@
 {
 const WORDS=[
-["High-level language","/ˌhaɪ ˈlevl ˈlæŋɡwɪdʒ/","hai LE-vồ LENG-gu-ịch","Python is a high-level language."],
-["Machine language","/məˈʃiːn ˈlæŋɡwɪdʒ/","mơ-SIN LENG-gu-ịch","Machine language is only 0 and 1."],
-["Translator","/trænsˈleɪtə(r)/","tren-x-LÂY-tờ","A translator helps the computer."],
-["Command","/kəˈmɑːnd/","cờ-MAN-đ","I type a command."],
+["High-level language","/haɪ ˈlevl ˈlæŋɡwɪdʒ/","hai LE-vồ LENG-gu-ịch","Python is a popular high-level language."],
+["Machine language","/məˈʃiːn ˈlæŋɡwɪdʒ/","mơ-SIN LENG-gu-ịch","Machine language is very difficult for people to write."],
+["Translator","/trænsˈleɪtə(r)/","tren-x-LÂY-tờ","A translator changes our program into machine language."],
 ["Interactive mode","/ˌɪntərˈæktɪv məʊd/","in-tơ-REC-tiv mâu-đ","Interactive mode is good for quick work."],
-["Script mode","/skrɪpt məʊd/","x-crip-t mâu-đ","Script mode is good for long programs."],
-["Data type","/ˈdeɪtə taɪp/","ĐÂY-tờ tai-p","Integer is a data type."],
-["String","/strɪŋ/","x-trinh","A string has quotes."]];
+["Script mode","/skrɪpt məʊd/","x-crip-t mâu-đ","Script mode saves the whole program."],
+["Command prompt","/kəˈmɑːnd prɒmpt/","cờ-MAN-đ prom-t","Type your command after the command prompt."],
+["Data type","/ˈdeɪtə taɪp/","ĐÂY-tờ tai-p","An integer is a data type."],
+["String","/strɪŋ/","x-trinh","Text in quotes is a string."]];
 const TYPE=reg([["7",0,"No point. It is a whole number."],["2.5",1,"It has a point."],['"hello world!"',2,"It has quotes."],['"12"',2,"Look at the quotes! It is text."],["10/2",1,"Python says 5.0. The sign / gives a float.","10 ÷ 2"]].map(([q,k,why,say],i)=>({id:"y"+i,q:`<code>${q}</code>`,say:say||q,o:["Integer","Float","String"],k,why})));
 const MODE=reg([["I want to check 25 × 4.",0,"One quick command."],["I write a long game.",1,"It has many lines."],["I want to use my program tomorrow.",1,"We save it in a file."],["I want to try one command.",0,"We see the answer at once."]].map(([q,k,why],i)=>({id:"z"+i,q,o:["Interactive","Script"],k,why})));
 // Kiểm tra nhanh: bốn lượt, mỗi lượt 5 câu
@@ -37,9 +37,9 @@ const E4=quizSet("p4",[
 ["What does print(3 + 4) show?",["7","3 + 4","34","Nothing"],0,"No quotes. Python does the math."]]);
 const c=(...a)=>a.map(x=>["c",`<code>${x}</code>`]);
 const NB={ // Nội dung học sinh ghi vở. t: tên bài, h: mục lớn, s: mục nhỏ, p: ý, c: dòng lệnh
-"tu-khoa":[["t","Lesson 16. High-level programming languages and Python"],["p","Key words: high-level language, machine language, translator, command, interactive mode, script mode, data type, string."]],
+"tu-khoa":[["t","Lesson 16. High-level programming languages and Python"],["p","Key words: high-level language, machine language, translator, interactive mode, script mode, command prompt, data type, string."]],
 "bac-cao":[["h","1. High-level programming languages"],["p","Machine language: only 0 and 1. The computer runs it at once. It is hard for people."],["p","Assembly language: short words. It is still hard."],["p","High-level language: close to human language. It is easy to read and write."],["p","Examples: Python, Java, C++."],["p","A translator changes our program into machine language."],["p","Python is easy, free and popular. It started in 1991."]],
-"go-lenh":[["h","2. Working with Python"],["s","a) Interactive mode"],["p","Type one command after the three arrows. Press Enter. See the answer at once."],["p","It is good for quick work."],...c(">>> 5 + 3","8"),["p","To close Python:"],...c(">>> quit()")],
+"go-lenh":[["h","2. Working with Python"],["s","a) Interactive mode"],["p","The three arrows are the command prompt. Type one command after it. Press Enter. See the answer at once."],["p","It is good for quick work."],...c(">>> 5 + 3","8"),["p","To close Python:"],...c(">>> quit()")],
 "soan-thao":[["s","b) Script mode"],["p","Write many commands in one file. It is good for long programs."],["p","Step 1. Open: File, New File."],["p","Step 2. Write the program."],["p","Step 3. Save the file. The name ends in .py."],["p","Step 4. Run: press F5."]],
 "lenh":[["h","3. First Python commands"],["s","a) Data types"],["p","Integer: a whole number."],...c("5"),["p","Float: a number with a point."],...c("2.6"),["p","String: text in quotes."],...c('"hello world!"'),["p","Python knows the data type."],["s","b) The print command"],["p","The print command shows things on the screen."],...c(">>> print(12)","12",'>>> print("3 + 7 =", 3 + 7)',"3 + 7 = 10")],
 "luyen-tap":[["h","Practice"],...c(">>> 10 + 13 → 23",">>> 20 - 7 → 13",">>> 3*10 - 16 → 14",">>> 12/5 + 13/6 → 4.566666666666666"),["p","Two common errors: two signs together, and two different quotes."],...c('print("1 x 3 x 5 x 7 =", 1*3*5*7)','print("Bạn Hoa năm nay 16 tuổi.")')],
@@ -73,7 +73,7 @@ ${say([["This is our robot. It is sleeping."],["We have two teams. Listen to the
 ${steps([
 {k:"Ask",m:1,say:["The robot knows only 0 and 1. How can we talk to it?"],act:"Dẫn từ trò chơi vào bài. Viết lên bảng: Python, translator, 0 and 1, nối bằng hai mũi tên.",ans:["We use Python and a translator."]},
 introStep("programming languages and Python"),
-{k:"Speak",m:2,say:["Listen and repeat after me."],act:"Mỗi từ đọc mẫu hai lần, cả lớp đọc theo, rồi mời một em đọc câu ví dụ. Chú ý âm /dʒ/ cuối từ language.",x:`<div class="words">${WORDS.map(word).join("")}</div>`}])}
+{k:"Speak",m:2,src:"Từ khóa và phiên âm theo tài liệu của Bộ, trang 86, 87",say:["Listen and repeat after me."],act:"Mỗi từ đọc mẫu hai lần, cả lớp đọc theo, rồi mời một em đọc câu ví dụ. Chú ý âm /dʒ/ cuối từ language.",x:`<div class="words">${WORDS.map(word).join("")}</div>`}])}
 ${nb("tu-khoa")}`},
 
 {id:"bac-cao",nav:"1. High-level languages",p:1,min:14,c:"yel",html:`
@@ -89,7 +89,7 @@ ${nb("bac-cao")}`},
 {id:"go-lenh",nav:"2a. Interactive mode",p:1,min:14,c:"",html:`
 <h2>2a. Talk to Python</h2>
 ${steps([
-{k:"Explain",m:3,src:"Hoạt động 2 trong sách, trang 87",say:["Open Python. Look at the three arrows.","They say: I am ready. Type one command.","Press Enter. See the answer at once."],act:"Mở IDLE trên máy chiếu và chỉ vào dấu nhắc <code>&gt;&gt;&gt;</code>. Gõ mẫu <code>5 + 3</code> rồi nhấn Enter. Đây là chế độ gõ lệnh trực tiếp. Dấu nhắc do Python hiện ra, học sinh không gõ ba dấu này.",x:`<div class="path all">${["Type a command.","Press Enter.","See the answer."].map(t=>`<div class="on">${bi(t)}</div>`).join("")}</div>`},
+{k:"Explain",m:3,src:"Hoạt động 2 trong sách, trang 87",say:["Open Python. Look at the three arrows.","This is the command prompt. It says: I am ready.","Type one command. Press Enter. See the answer."],act:"Mở IDLE trên máy chiếu và chỉ vào dấu nhắc <code>&gt;&gt;&gt;</code>. Gõ mẫu <code>5 + 3</code> rồi nhấn Enter. Đây là chế độ gõ lệnh trực tiếp. Dấu nhắc do Python hiện ra, học sinh không gõ ba dấu này.",x:`<div class="path all">${["Type a command.","Press Enter.","See the answer."].map(t=>`<div class="on">${bi(t)}</div>`).join("")}</div>`},
 {k:"Task",m:6,say:["Now you try. What is the answer? Guess first!","Now make a mistake. What does Python say?"],act:"Cho học sinh đoán trước rồi bấm từng lệnh hoặc tự gõ vào ô Python ở trên. Dấu sao là phép nhân, dấu gạch chéo là phép chia. Lệnh cuối cố ý sai: Python báo SyntaxError, tức là viết sai quy tắc. Nói với các em rằng gặp lỗi là chuyện bình thường.",x:shellBox("sh1",["5 + 3","20 - 7","3 * 10","5 / 2","3 + * 5"]),ans:["Five plus three is eight.","Python says: error!"]},
 {k:"Ask",m:2,say:["Your work is done. How do we say goodbye to Python?"],act:"Gõ <code>quit()</code> rồi nhấn Enter để kết thúc phiên làm việc. Trên trang này, ô Python sẽ được xóa sạch để làm lại.",x:`<div class="row chips"><button data-cmd="sh1" data-t="quit()"><code>quit()</code></button></div>`,ans:["We type quit."]},
 quickStep(E2,"Câu 4: mời một em gõ thử vào ô Python để cả lớp kiểm tra.")])}
@@ -138,6 +138,8 @@ ${steps([
 {k:"Check",m:2,say:["Say one sentence to your friend."],act:"Cho học sinh nói theo cặp, thầy cô nghe và sửa phát âm hai từ language, Python.",x:`<div class="three">${["Python is a ___ language.","Script mode is good for ___.","The print command shows ___."].map(t=>`<div class="box"><p class="big" style="font-size:24px">${t}</p></div>`).join("")}</div>`},
 {k:"Homework",m:3,src:"Vận dụng, câu 1 và 2 trong sách, trang 90",say:["Write the homework, please.","Great work today. See you next time!"],act:`Câu 1: xâu đặt trong ba dấu nháy kép được xuống dòng, khi in vẫn giữ nguyên các dòng (xem nút “Three quotes” ở phần 2b). Câu 2: học sinh chỉ cần dùng nhiều lệnh print, vòng lặp sẽ học sau. Gợi ý lời giải với bảng nhân 2:${code(TABLE)}`,ans:["Three quotes keep my two lines.","My program shows the table of two."]}])}
 ${nb("tong-ket")}`},
+
+sheet(16),
 
 {id:"vo-ghi",nav:"Notebook",min:0,c:"yel",html:`
 <h2>Your notebook for Lesson 16</h2>

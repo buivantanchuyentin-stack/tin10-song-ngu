@@ -1,13 +1,13 @@
 {
 const WORDS=[
-["Binary system","/ˈbaɪnəri ˈsɪstəm/","BAI-nơ-ri XÍT-xtầm","Computers use the binary system."],
-["Bit","/bɪt/","bít","One binary digit is one bit."],
-["Decimal system","/ˈdesɪml ˈsɪstəm/","ĐÉ-xi-mồ XÍT-xtầm","We use the decimal system every day."],
+["Binary system","/ˈbaɪnəri ˈsɪstəm/","BAI-nơ-ri XÍT-xtầm","The binary system uses only 0 and 1."],
+["Decimal system","/ˈdesɪml ˈsɪstəm/","ĐÉ-xi-mồ XÍT-xtầm","The decimal system uses the digits 0 to 9."],
 ["Power of 2","/ˈpaʊə(r) ɒv tuː/","PAO-ờ ợp TU","Eight is a power of 2."],
-["Convert","/kənˈvɜːt/","cần-VỚT","We convert 13 to binary."],
-["Remainder","/rɪˈmeɪndə(r)/","ri-MÂY-đờ","7 divided by 2 is 3, remainder 1."],
-["Signed integer","/saɪnd ˈɪntɪdʒə(r)/","xai-nđ ÍN-ti-giờ","−5 is a signed integer."],
-["Two’s complement","/tuːz ˈkɒmplɪmənt/","tu-z CÓM-pli-mần","Computers write −5 in two’s complement."]];
+["Convert","/kənˈvɜːt/","cần-VỚT","We convert decimal numbers to binary."],
+["Remainder","/rɪˈmeɪndə(r)/","ri-MÂYN-đờ","Write down the remainder of each step."],
+["Signed integer","/saɪnd ˈɪntɪdʒə(r)/","xai-nđ ÍN-ti-giờ","A signed integer can be positive, negative or zero."],
+["Two’s complement","/tuːz ˈkɒmplɪmənt/","tu-z CÓM-pli-mần","Computers use two’s complement for negative integers."],
+["Bit","/bɪt/","bít","One binary digit is one bit."]];
 const V5=[16,8,4,2,1],V8=[128,64,32,16,8,4,2,1];
 const bin=(n,w=0)=>n.toString(2).padStart(w,"0");
 const bulb=(v,on)=>`<svg viewBox="0 0 60 84" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="${on?"#ffd43a":"#6b7699"}"/>${on?'<path d="M17 24q3-11 13-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>':'<path d="M17 24q3-11 13-12" fill="none" stroke="#98a3c4" stroke-width="4" stroke-linecap="round"/>'}<path d="M22 32l5 6 3-6 3 6 5-6M27 38v14M33 38v14" fill="none" stroke="#101a3a" stroke-width="2.4"/><path d="M20 53h20v14q0 9-10 9t-10-9z" fill="#c3cdef" stroke="#101a3a" stroke-width="1.5"/><path d="M20 60h20M21 67h18" stroke="#101a3a" stroke-width="2"/></svg>`;
@@ -55,7 +55,7 @@ const F4=quizSet("f4",[
 ["What is 0011 + 0001?",["0010","0100","0111","1000"],1,"3 + 1 = 4"],
 ["How can we check the answer?",["Use decimal.","Flip the bits.","Read it again.","Count the digits."],0,"Change the numbers to decimal and do it again."]]);
 const NB={ // Nội dung học sinh ghi vở. t: tên bài, h: mục lớn, s: mục nhỏ, p: ý, c: phép tính (không cần phiên âm)
-"tu-khoa":[["t","Lesson 4. Binary system and integer data"],["p","Key words: binary, decimal, bit, convert, remainder, sign bit."]],
+"tu-khoa":[["t","Lesson 4. Binary system and integer data"],["p","Key words: binary system, decimal system, power of 2, convert, remainder, signed integer, two’s complement, bit."]],
 "he-nhi-phan":[["h","1. Binary system and integers"],["s","a) Binary system"],["p","Binary has only two digits: 0 and 1. One digit is one bit."],["p","Places from right to left: 1, 2, 4, 8, 16. Each place is two times bigger."],["c","1101 = 1 × 2³ + 1 × 2² + 0 × 2¹ + 1 × 2⁰ = 8 + 4 + 0 + 1 = 13"],["p","A computer uses binary. Its parts are ON (1) or OFF (0)."]],
 "doi-so":[["s","b) Convert"],["p","Decimal to binary: divide by 2. Write the remainder. Stop at 0. Read from bottom to top."],["c","13 ÷ 2 = 6, remainder 1<br>6 ÷ 2 = 3, remainder 0<br>3 ÷ 2 = 1, remainder 1<br>1 ÷ 2 = 0, remainder 1<br>13 = 1101"],["p","Binary to decimal: find every 1. Add the places."],["c","110011 = 32 + 16 + 2 + 1 = 51"]],
 "so-am":[["s","c) Integers in a computer"],["p","A computer uses 8, 16, 32 or 64 bits for one integer."],["p","Unsigned integer: no sign. 8 bits: from 0 to 255."],["p","Signed integer: the first bit on the left is the sign bit. 1 is negative. 0 is zero or positive."],["p","Two’s complement: write +5, flip all the bits, add 1."],["c","00000101, 11111010, 11111011. So −5 is 11111011."]],
@@ -88,7 +88,7 @@ ${say([["We have a visitor from space! He says only Moo and Baa."],["Stand up an
 ${steps([
 {k:"Ask",m:1,say:["Moo is 1. Baa is 0. What is Moo Baa Moo?","A computer writes numbers with 1 and 0. This is binary."],act:"Dẫn từ trò chơi vào bài. Viết 1 0 1 lên bảng, ghi 4, 2, 1 phía trên từng chữ số.",ans:["One, zero, one. It is five."]},
 introStep("the binary system"),
-{k:"Speak",m:2,say:["Listen and repeat after me."],act:"Mỗi từ đọc mẫu hai lần, cả lớp đọc theo. Số nhị phân đọc từng chữ số: 1101 là “one one zero one”, không đọc là “một nghìn một trăm linh một”.",x:`<div class="words">${WORDS.map(word).join("")}</div>`}])}
+{k:"Speak",m:2,src:"Từ khóa và phiên âm theo tài liệu của Bộ, trang 32, 33",say:["Listen and repeat after me."],act:"Mỗi từ đọc mẫu hai lần, cả lớp đọc theo. Số nhị phân đọc từng chữ số: 1101 là “one one zero one”, không đọc là “một nghìn một trăm linh một”.",x:`<div class="words">${WORDS.map(word).join("")}</div>`}])}
 ${nb("tu-khoa")}`},
 
 {id:"he-nhi-phan",nav:"1a. Binary system",p:1,min:12,c:"yel",html:`
@@ -168,6 +168,8 @@ ${steps([
 {k:"Check",m:1,say:["Say one sentence to your friend."],act:"Cho học sinh nói theo cặp, thầy cô nghe và sửa phát âm hai từ binary, decimal.",x:`<div class="three">${["Binary has only ___ and ___.","My age in binary is ___.","For a negative number, flip and ___."].map(t=>`<div class="box">${low(t)}</div>`).join("")}</div>`},
 {k:"Homework",m:2,src:"Vận dụng, câu 1 và 2, trang 23 trong sách",say:["Write the homework, please. Choose one question.","Great work today. See you next time!"],act:"Câu 1 là đổi phần thập phân sang nhị phân: nhân với 2, ghi phần nguyên, lấy phần lẻ nhân tiếp, dừng khi phần lẻ bằng 0. Câu 2 là mã bù 2.",ans:["1. 0.625 × 2 = 1.25, write 1. 0.25 × 2 = 0.5, write 0. 0.5 × 2 = 1, write 1. So 0.625 is 0.101 in binary.","2. +9 is 00001001. Flip: 11110110. Add 1: 11110111."]}])}
 ${nb("tong-ket")}`},
+
+sheet(4),
 
 {id:"vo-ghi",nav:"Notebook",min:0,c:"",html:`
 <h2>Your notebook for Lesson 4</h2>

@@ -8,3 +8,4 @@ Mở `index.html` bằng trình duyệt là dùng được, không cần cài đ
 - `opening.js`: câu mở bài dùng chung cho mọi bài
 - `chapters.js`: danh sách bài ở trang chủ
 - `pybox.js`, `py.js`: ô chạy lệnh Python ngay trên trang
+- `sheets.js`: phiếu học tập theo tài liệu của Bộ

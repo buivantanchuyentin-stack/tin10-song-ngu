@@ -1,13 +1,13 @@
 {
 const WORDS=[
-["Network","/ˈnetwɜːk/","NÉT-uốc","Our computers are in one network."],
-["LAN","/læn/","len","The computer room has a LAN."],
-["Internet","/ˈɪntənet/","ÍN-tờ-nét","The Internet is very big."],
-["Router","/ˈruːtə(r)/","RU-tờ","The router sends data."],
-["Cloud computing","/klaʊd kəmˈpjuːtɪŋ/","clao-đ cờm-PIU-tinh","Google Docs is in the cloud."],
-["Internet of Things (IoT)","/ˈɪntənet əv θɪŋz/","ÍN-tờ-nét ợp thinh-z","A smart home uses IoT."],
-["Sensor","/ˈsensə(r)/","XEN-xờ","A sensor can feel heat."],
-["Rent","/rent/","ren-t","We rent it. We do not buy it."]];
+["Local Area Network (LAN)","/ˈləʊkl ˈeəriə ˈnetwɜːk/","LÂU-cồ E-ri-ờ NÉT-uốc","Our school computer room has a LAN."],
+["Wide Area Network (WAN)","/waɪd ˈeəriə ˈnetwɜːk/","oai-đ E-ri-ờ NÉT-uốc","The Internet is the largest WAN in the world."],
+["Router","/ˈruːtə(r)/","RU-tờ","The router sends data to the right place."],
+["Cloud computing","/klaʊd kəmˈpjuːtɪŋ/","clao-đ cờm-PIU-tinh","Google Docs is a service of cloud computing."],
+["Internet of Things (IoT)","/ˈɪntənet ɒv θɪŋz/","ÍN-tờ-nét ợp thinh-z","A smart home uses the Internet of Things."],
+["Software as a Service (SaaS)","/ˈsɒftweə(r) æz ə ˈsɜːvɪs/","XÓP-ue ợz ờ XƠ-vịt-x","Zoom and Google Docs are SaaS."],
+["Real-time system","/ˈrɪəl taɪm ˈsɪstəm/","RI-ồ tai-m XÍT-xtầm","A self-driving car needs a real-time system."],
+["Sensor","/ˈsensə(r)/","XEN-xờ","A sensor can feel heat."]];
 const kind=(id,rows,o,why)=>reg(rows.map(([q,k,w],i)=>({id:id+i,q,o,k,why:w||why[k]})));
 const CLOUD=kind("c",[["Gmail",0],["Google Photos",0],["A photo on paper",1],["Reading an online newspaper",1,"We only read it. We do not keep our data there."]],["Cloud","Not cloud"],["We keep our data there.","It is not on a network."]);
 const RENT=kind("r",[["We use Google Docs. We do not install it.",0],["A taxi app uses Google Maps. The app team does not draw a map.",1],["A game company rents big computers from Viettel.",2]],["SaaS","PaaS","IaaS"],["They rent software.","They rent tools to make an app.","They rent machines."]);
@@ -37,12 +37,12 @@ const E4=quizSet("k4",[
 ["A car has a card. The gate reads it and opens. The car does not ___.",["move","go","turn","stop"],3,"This is an electronic toll."],
 ["Do IoT things always need the Internet?",["Yes, always.","No. Bluetooth is also OK.","Yes, and a cable.","No. They need no network."],1,"They can talk in a small network, too."]]);
 const NB={ // Nội dung học sinh ghi vở. t: tên bài, h: mục lớn, s: mục nhỏ, p: ý
-"tu-khoa":[["t","Lesson 8. Computer networks in modern life"],["p","Key words: network, LAN, Internet, router, cloud, Internet of Things, sensor."]],
-"lan":[["h","1. LAN and the Internet"],["p","LAN: a small network. It is in a home, a school or an office. One person or one group controls it."],["p","The Internet: a very big network for the whole world. Nobody owns it."],["p","A router connects a LAN and the Internet."],["p","An Internet service provider connects us to the Internet. Examples: Viettel, VNPT, FPT."]],
+"tu-khoa":[["t","Lesson 8. Computer networks in modern life"],["p","Key words: LAN, WAN, router, cloud computing, Internet of Things (IoT), SaaS, real-time system, sensor."]],
+"lan":[["h","1. LAN and the Internet"],["p","LAN: a small network. It is in a home, a school or an office. One person or one group controls it."],["p","WAN: a wide area network. It connects many LANs. Example: the bank network for ATMs."],["p","The Internet: the largest WAN. It is for the whole world. Nobody owns it."],["p","A router connects a LAN and the Internet."],["p","An Internet service provider connects us to the Internet. Examples: Viettel, VNPT, FPT."]],
 "vai-tro":[["h","2. The Internet helps us"],["p","Talk: we call and send messages. Example: Zalo."],["p","Learn: we watch lessons and learn words. Examples: YouTube, Duolingo."],["p","Have fun: we play games, listen to music and watch films."],["p","Stay healthy: we can see our health data in an app."]],
 "dam-may":[["h","3. Cloud computing"],["s","a) What is it?"],["p","We rent software and machines on the Internet. We pay for what we use."],["p","Example: we keep photos in Google Photos. We do not buy a hard disk."]],
 "loai":[["s","b) Three types"],["p","SaaS: rent software. Example: Google Docs."],["p","PaaS: rent tools to make apps. Example: Google Maps in a taxi app."],["p","IaaS: rent machines. Example: a game company rents big computers."],["s","c) Why is it good?"],["p","We can work at any time, in any place."],["p","It is cheaper. We do not buy big machines."],["p","Our data is safe. There are copies."]],
-"iot":[["h","4. Internet of Things (IoT)"],["p","IoT: smart things in one network. They have sensors. They send data without people."],["p","Good points: they get a lot of data, work all day and work in dangerous places."],["p","Examples: a smart home, a smartwatch, an electronic toll."],["p","IoT things can use the Internet, or Bluetooth."]],
+"iot":[["h","4. Internet of Things (IoT)"],["p","IoT: smart things in one network. They have sensors. They send data without people."],["p","Good points: they get a lot of data, work all day and work in dangerous places."],["p","Examples: a smart home, a smartwatch, an electronic toll."],["p","IoT things can use the Internet, or Bluetooth."],["p","A real-time system works at once. Example: a self-driving car."]],
 "luyen-tap":[["h","Practice"],["p","Electronic toll: cars do not stop. It is fast and correct. There are fewer traffic jams."],["p","Facebook and YouTube are cloud services. We keep photos and videos there."]],
 "tong-ket":[["h","Homework"],["p","1. Find one company in Vietnam with a cloud service."],["p","2. A bus sends its speed and place every 30 seconds. What can we know?"]]};
 const nb=id=>note(NB[id]);
@@ -73,14 +73,14 @@ ${say([["The cat needs your help. We have two teams."],["Listen to the cat. Look
 ${steps([
 {k:"Ask",m:1,say:["The cat’s photo goes to the TV and to Grandma. How?"],act:"Dẫn từ trò chơi vào bài. Vẽ điện thoại, TV và nhà bà lên bảng, nối bằng các đường kẻ rồi viết chữ network.",ans:["It goes on a network."]},
 introStep("computer networks"),
-{k:"Speak",m:2,say:["Listen and repeat after me."],act:"Mỗi từ đọc mẫu hai lần, cả lớp đọc theo, rồi mời một em đọc câu ví dụ. LAN đọc liền thành một tiếng, IoT đọc từng chữ cái.",x:`<div class="words">${WORDS.map(word).join("")}</div>`}])}
+{k:"Speak",m:2,src:"Từ khóa và phiên âm theo tài liệu của Bộ, trang 50, 51",say:["Listen and repeat after me."],act:"Mỗi từ đọc mẫu hai lần, cả lớp đọc theo, rồi mời một em đọc câu ví dụ. LAN và WAN đọc liền thành một tiếng, IoT đọc từng chữ cái.",x:`<div class="words">${WORDS.map(word).join("")}</div>`}])}
 ${nb("tu-khoa")}`},
 
 {id:"lan",nav:"1. LAN and the Internet",p:1,min:14,c:"yel",html:`
 <h2>1. Is it a small network or a big network?</h2>
 ${steps([
 {k:"Ask",m:2,say:["Look at our computer room. Can the computers share a file?","Can you see a website from the USA?"],act:"Câu đầu gợi ra mạng LAN, câu sau gợi ra Internet. Chỉ vào dây mạng hoặc bộ phát Wi-Fi thật trong phòng nếu có.",ans:["Yes, they can. They are in one room.","Yes, I can. I use the Internet."]},
-{k:"Explain",m:4,say:["A LAN is a small network. One school or one family controls it.","The Internet is a very big network. It is for the whole world.","A service provider connects us to the Internet."],act:"Kẻ bảng hai cột LAN và Internet, điền từng hàng cùng học sinh. Hỏi thêm: “Which service provider do you know?”. Mạng LAN là mạng cục bộ, service provider là nhà cung cấp dịch vụ Internet.",x:`<table class="cmp"><thead><tr><th></th><th>${bi("LAN")}</th><th>${bi("The Internet")}</th></tr></thead><tbody>${[["Size","small: a home, a school, an office","very big: the whole world"],["Owner","one person or one group","nobody"],["How?","cables or Wi-Fi","routers and service providers"]].map(r=>`<tr><th>${bi(r[0])}</th><td>${bi(r[1])}</td><td>${bi(r[2])}</td></tr>`).join("")}</tbody></table>`,ans:["Viettel, VNPT and FPT."]},
+{k:"Explain",m:4,say:["A LAN is a small network. One school or one family controls it.","A WAN connects many LANs. The Internet is the largest WAN.","A service provider connects us to the Internet."],act:"Kẻ bảng hai cột LAN và Internet, điền từng hàng cùng học sinh. Hỏi thêm: “Which service provider do you know?”. Mạng LAN là mạng cục bộ, WAN là mạng diện rộng (tài liệu của Bộ, trang 50), service provider là nhà cung cấp dịch vụ Internet.",x:`<table class="cmp"><thead><tr><th></th><th>${bi("LAN")}</th><th>${bi("The Internet")}</th></tr></thead><tbody>${[["Size","small: a home, a school, an office","very big: the whole world"],["Owner","one person or one group","nobody"],["How?","cables or Wi-Fi","routers and service providers"]].map(r=>`<tr><th>${bi(r[0])}</th><td>${bi(r[1])}</td><td>${bi(r[2])}</td></tr>`).join("")}</tbody></table>`,ans:["Viettel, VNPT and FPT."]},
 {k:"Task",m:2,src:"Hoạt động 1 trong sách",say:["Where can we use the Internet?","How does a smartphone go online?"],act:"Đáp án theo sách: Internet có phạm vi toàn cầu, điện thoại kết nối được bằng cả Wi-Fi và mạng di động 3G, 4G, 5G.",ans:["In the whole world.","With Wi-Fi or mobile data."]},
 {k:"Ask",m:3,src:"Câu hỏi về bộ định tuyến trong sách",say:["A router has LAN ports and an Internet port. Why?","Let’s send a photo. Watch the path."],act:"Bấm từng nút, các ô sáng lên theo đường đi. Chốt: gửi trong nhà thì dùng cổng LAN, gửi ra ngoài thì đi qua cổng Internet. Đây là câu hỏi về cổng LAN và cổng Internet của sách.",x:`<div class="row">${WAYS.map((w,i)=>`<button data-way="${i}">${w[0]}</button>`).join("")}</div><div id="way" aria-live="polite"></div>`,ans:["LAN port: for things at home.","Internet port: for things far away."]},
 quickStep(E1,"Chiếu từng câu, cả lớp giơ A, B, C hoặc D cùng lúc. Bấm phương án nhiều em chọn nhất rồi hỏi “Why?”.")])}
@@ -126,7 +126,7 @@ ${steps([
 {k:"Ask",m:3,src:"Hoạt động 3 trong sách",say:["An old meter: a worker walks to every house and reads the number.","A smart meter sends the number. Which one is better? Why?"],act:"Nói về công tơ điện. Cho học sinh so sánh theo cặp. Chốt: đọc từ xa nên nhanh, chính xác, nhân viên không phải trèo cột điện.",ans:["The smart meter is better. It is fast and correct.","It is safe for the worker."]},
 {k:"Explain",m:4,say:["The Internet of Things is a network of smart things.","They have sensors. They send data without people.","Look at a smart home. What happens?"],act:"Bấm từng nút, ba ô sáng lên theo thứ tự: cảm biến nhận biết, gửi dữ liệu, thiết bị hành động. Nói thêm ví dụ cảm biến trong lò phản ứng hạt nhân, nơi con người không thể vào.",x:`<div class="row">${ROOM.map((r,i)=>`<button data-room="${i}">${r[0]}</button>`).join("")}</div><div id="room" aria-live="polite"></div>
 <div class="three">${box("A lot of data","Sensors work in many places.")}${box("All day","They do not sleep.")}${box("Dangerous places","People cannot go there. Sensors can.")}</div>`},
-{k:"Ask",m:2,src:"Câu hỏi cuối mục 4 trong sách",say:["Do smart things always need the Internet?"],act:"Đáp án: không nhất thiết. Các thiết bị có thể kết nối bằng Bluetooth, ZigBee hoặc hồng ngoại trong một mạng nhỏ.",ans:["No. My watch talks to my phone with Bluetooth."]},
+{k:"Ask",m:2,src:"Câu hỏi cuối mục 4 trong sách",say:["Do smart things always need the Internet?","A self-driving car sees a person. Can it wait?"],act:"Đáp án: không nhất thiết. Các thiết bị có thể kết nối bằng Bluetooth, ZigBee hoặc hồng ngoại trong một mạng nhỏ. Câu sau giới thiệu hệ thống thời gian thực (real-time system, tài liệu của Bộ, trang 51): hệ thống phải xử lí và trả lời ngay lập tức.",ans:["No. My watch talks to my phone with Bluetooth.","No. It must stop at once. It is a real-time system."]},
 quickStep(E4,"Câu về trạm thu phí chuẩn bị cho phần luyện tập ngay sau đây.")])}
 ${nb("iot")}`},
 
@@ -145,6 +145,8 @@ ${steps([
 {k:"Check",m:2,say:["Say one sentence to your friend."],act:"Cho học sinh nói theo cặp, thầy cô nghe và sửa phát âm hai từ network, cloud.",x:`<div class="three">${["A LAN is ___. The Internet is ___.","In the cloud, we rent ___.","A smart ___ can ___."].map(t=>`<div class="box"><p class="big" style="font-size:24px">${t}</p></div>`).join("")}</div>`},
 {k:"Homework",m:3,src:"Vận dụng, câu 1 và 2 trong sách",say:["Write the homework, please. Choose one question.","Great work today. See you next time!"],act:"Câu 1: ví dụ CMC Cloud. Câu 2: xe khách có thiết bị giám sát hành trình, từ tốc độ và vị trí có thể biết xe chạy quá tốc độ hoặc đi vào đường cấm.",ans:["1. CMC has a cloud service. It rents machines to other companies.","2. We can see: the bus is too fast, or it is on the wrong road."]}])}
 ${nb("tong-ket")}`},
+
+sheet(8),
 
 {id:"vo-ghi",nav:"Notebook",min:0,c:"",html:`
 <h2>Your notebook for Lesson 8</h2>

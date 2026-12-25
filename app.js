@@ -36,6 +36,7 @@ window.nextPart=()=>{if(B.classList.contains("show"))show(cur+1);else $(`#${LID}
 // Chấm câu hỏi
 window.paintAll=()=>{for(const el of $$("[data-q]")){const id=el.dataset.q,x=Q[id],v=S.a[id],fb=$(".fb",el),inp=$("input",el);$$("[data-pick]",el).forEach(b=>b.setAttribute("aria-pressed",v===+b.dataset.i));if(inp&&v==null)inp.value="";else if(inp&&document.activeElement!=inp)inp.value=v;const has=v!=null&&v!=="";fb.hidden=!has;if(has){const ok=val(v)===x.k;fb.className="fb "+(ok?"y":"n");const m=ok?"Correct! "+x.why:x.o?"Not yet. "+x.why:"Try again.";fb.innerHTML=m+ph(m)}}S.onAnswer?.()};
 app.addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(b){S.a[b.dataset.pick]=+b.dataset.i;paintAll()}});
+app.addEventListener("click",e=>{const w=e.target.closest("[data-wipe]")?.dataset.wipe;if(w){for(const k in S.a)if(k.startsWith(w))delete S.a[k];paintAll()}});
 app.addEventListener("change",e=>{const i=e.target.dataset?.num;if(i){const v=e.target.value.trim();if(v)S.a[i]=v;else delete S.a[i];paintAll()}});
 // Đọc tiếng Anh
 const syn=window.speechSynthesis;let on=null;

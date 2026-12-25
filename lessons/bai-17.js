@@ -1,13 +1,13 @@
 {
 const WORDS=[
-["Variable","/ˈveəriəbl/","VE-ri-ờ-bồ","A variable has a name and a value."],
-["Assignment statement","/əˈsaɪnmənt ˈsteɪtmənt/","ờ-XAI-mờn-t XTÂY-mờn-t","This assignment statement puts 5 in x."],
-["Identifier","/aɪˈdentɪfaɪə(r)/","ai-ĐEN-ti-phai-ờ","An identifier is a name in Python."],
-["Keyword","/ˈkiːwɜːd/","KI-uớt","The word if is a keyword."],
-["Quotient","/ˈkwəʊʃnt/","CUÂU-shần-t","The quotient of 10 and 3 is 3."],
-["Remainder","/rɪˈmeɪndə(r)/","ri-MÂYN-đờ","The remainder is 1."],
-["Power","/ˈpaʊə(r)/","PAO-ờ","2 to the power of 3 is 8."],
-["Join strings","/dʒɔɪn strɪŋz/","joi-n x-trinh-z","We join two strings with the sign +."]];
+["Variable","/ˈveəriəbl/","VE-ri-ờ-bồ","A variable name cannot start with a number."],
+["Assignment statement","/əˈsaɪnmənt ˈsteɪtmənt/","ờ-XAI-mờn-t XTÂY-mờn-t","The sign = is in an assignment statement."],
+["Identifier","/aɪˈdentɪfaɪə(r)/","ai-ĐEN-ti-phai-ờ","Choose a good identifier for your variable."],
+["Keyword","/ˈkiːwɜːd/","KI-uớt","The words if, while and for are keywords."],
+["Quotient","/ˈkwəʊʃnt/","CUÂU-shần-t","10 // 3 gives a quotient of 3."],
+["Remainder","/rɪˈmeɪndə(r)/","ri-MÂYN-đờ","10 % 3 gives a remainder of 1."],
+["Power","/ˈpaʊə(r)/","PAO-ờ","2 ** 3 is 2 to the power of 3."],
+["String concatenation","/strɪŋ kənˌkætɪˈneɪʃn/","x-trinh cần-két-ti-NÂY-shần","The sign + is for string concatenation."]];
 const kind=(id,rows,o)=>reg(rows.map(([q,k,why,say],i)=>({id:id+i,q:`<code>${q}</code>`,say:say||q,o,k,why})));
 const NAME=kind("v",[["_name",0,"It starts with an underscore. It is OK.","underscore name"],["12abc",1,"It starts with a number.","12 A B C"],["My country",1,"It has a space."],["m123&b",1,"The sign & is not OK.","M 123 and B"],["xyzABC",0,"It has only letters.","X Y Z A B C"]],["OK","Not OK"]);
 const KEYW=kind("w",[["_if",0,"It is not the keyword if.","underscore if"],["global",1,"It is a keyword."],["nolocal",0,"The keyword is nonlocal. This one is different.","no local"],["return",1,"It is a keyword."],["true",0,"The keyword is True, with a big T."]],["OK","Not OK"]);
@@ -38,11 +38,11 @@ const E4=quizSet("s4",[
 ['"age" + 5 is ___.',["age5","5age","ageage","an error"],3,"We cannot join a string and a number."]]);
 const c=(...a)=>a.map(x=>["c",`<code>${x}</code>`]);
 const NB={ // Nội dung học sinh ghi vở. t: tên bài, h: mục lớn, s: mục nhỏ, p: ý, c: dòng lệnh
-"tu-khoa":[["t","Lesson 17. Variables and assignment statements"],["p","Key words: variable, assignment statement, identifier, keyword, quotient, remainder, power, join strings."]],
+"tu-khoa":[["t","Lesson 17. Variables and assignment statements"],["p","Key words: variable, assignment statement, identifier, keyword, quotient, remainder, power, string concatenation."]],
 "bien":[["h","1. Variables and assignment statements"],["p","A variable is a name for a place in memory. The value can change."],["p","An assignment statement makes a variable:"],...c("&lt;variable&gt; = &lt;value&gt;","&lt;variable&gt; = &lt;expression&gt;"),["p","Python finds the right side first."],["p","Many variables at once:"],...c("a, b = 2, 3","x = y = 10")],
 "ten-bien":[["s","Rules for names"],["p","Use letters, numbers and the underscore _."],["p","Do not start with a number. No spaces."],["p","Big and small letters are different."],["p","Choose a name with a meaning. Example: score."]],
 "so":[["h","2. Operators"],["s","a) Numbers"],...c("+  -  *  /"),["p","Quotient, a whole number:"],...c("10 // 3 → 3"),["p","Remainder:"],...c("10 % 3 → 1"),["p","Power:"],...c("2 ** 3 → 8"),["p","Order: brackets, power, then × and ÷, then + and −."]],
-"xau":[["s","b) Strings"],["p","The sign + joins two strings:"],...c('"Hà Nội" + "Việt Nam" → "Hà NộiViệt Nam"'),["p","The star says it many times:"],...c('"ha" * 3 → "hahaha"')],
+"xau":[["s","b) Strings"],["p","The sign + joins two strings. This is string concatenation:"],...c('"Hà Nội" + "Việt Nam" → "Hà NộiViệt Nam"'),["p","The star says it many times:"],...c('"ha" * 3 → "hahaha"')],
 "tu-khoa-python":[["h","3. Keywords"],["p","Keywords are special words in Python. Do not use them for names."],["p","Examples: if, else, for, while, and, or, not, def, return, True, False."]],
 "luyen-tap":[["h","Practice"],...c("R = 4","C = 2 * 3.14 * R","S = 3.14 * R ** 2"),["p","The name 123a is wrong. It starts with a number."]],
 "tong-ket":[["h","Homework"],["p","1. Change 684500 seconds to days, hours, minutes and seconds."],["p","2. What are x and y after these two lines?"],...c("x, y = 10, 7","x, y = y, x")]};
@@ -76,7 +76,7 @@ ${say([["The cat has many boxes. It needs your help."],["We have two teams. List
 ${steps([
 {k:"Ask",m:1,say:["The box fish had 5. Then it had 3. What changed?"],act:"Dẫn từ trò chơi vào bài. Vẽ một chiếc hộp lên bảng, ghi tên fish bên ngoài và số 5 bên trong, rồi xóa số 5, viết số 3. Tên hộp không đổi, giá trị thì đổi.",ans:["The value changed. The name did not change."]},
 introStep("variables and assignment statements"),
-{k:"Speak",m:2,say:["Listen and repeat after me."],act:"Mỗi từ đọc mẫu hai lần, cả lớp đọc theo, rồi mời một em đọc câu ví dụ. Trọng âm của variable rơi vào âm đầu.",x:`<div class="words">${WORDS.map(word).join("")}</div>`}])}
+{k:"Speak",m:2,src:"Từ khóa và phiên âm theo tài liệu của Bộ, trang 90, 91",say:["Listen and repeat after me."],act:"Mỗi từ đọc mẫu hai lần, cả lớp đọc theo, rồi mời một em đọc câu ví dụ. Trọng âm của variable rơi vào âm đầu.",x:`<div class="words">${WORDS.map(word).join("")}</div>`}])}
 ${nb("tu-khoa")}`},
 
 {id:"bien",nav:"1. Variables",p:1,min:15,c:"yel",html:`
@@ -117,7 +117,7 @@ ${nb("so")}`},
 {id:"xau",nav:"2b. Strings",p:2,min:8,c:"",html:`
 <h2>2b. Text can add, too</h2>
 ${steps([
-{k:"Explain",m:3,src:"Hoạt động 2 trong sách, trang 93",say:["The sign + joins two strings.","The star says a string many times.","A string plus a number is an error."],act:"Bấm từng nút và cho học sinh đoán trước. Khi nối xâu, Python không tự thêm dấu cách. Muốn có dấu cách phải viết nó trong nháy.",x:shellBox("v4",['s1 = "Hà Nội"','s2 = "Việt Nam"',"s1 + s2",'s1 + " " + s2','"ha" * 3','"age" + 5'],1)},
+{k:"Explain",m:3,src:"Hoạt động 2 trong sách, trang 93",say:["The sign + joins two strings. This is string concatenation.","The star says a string many times.","A string plus a number is an error."],act:"Bấm từng nút và cho học sinh đoán trước. Khi nối xâu, Python không tự thêm dấu cách. Muốn có dấu cách phải viết nó trong nháy.",x:shellBox("v4",['s1 = "Hà Nội"','s2 = "Việt Nam"',"s1 + s2",'s1 + " " + s2','"ha" * 3','"age" + 5'],1)},
 {k:"Task",m:2,src:"Câu hỏi 2 mục 2 trong sách, trang 94",say:["What is the answer? Write it first."],act:"Đáp án: câu đầu cho xâu 010, vì xâu rỗng lặp 20 lần vẫn là xâu rỗng. Câu sau cho xâu 1000000, gồm 10 và năm số 0. Bấm để kiểm tra ở ô phía trên. Cả hai kết quả đều là xâu, không phải số.",x:`<div class="row chips">${cmdBtn("v4",'""*20 + "010"')}${cmdBtn("v4",'"10" + "0"*5')}</div>`,ans:["The first answer is zero, one, zero.","They are strings, not numbers."]},
 quickStep(E4,"Câu 3 và câu 5 hay sai nhất. Hỏi: “Is it a string or a number?”.")])}
 ${nb("xau")}`},
@@ -146,6 +146,8 @@ ${steps([
 {k:"Check",m:2,say:["Say one sentence to your friend."],act:"Cho học sinh nói theo cặp, thầy cô nghe và sửa phát âm hai từ variable, value.",x:`<div class="three">${["A variable has a ___ and a ___.","A name cannot start with ___.","10 % 3 is ___."].map(t=>`<div class="box"><p class="big" style="font-size:24px">${t}</p></div>`).join("")}</div>`},
 {k:"Homework",m:3,src:"Vận dụng, câu 1 và 2 trong sách, trang 96",say:["Write the homework, please.","One day has 86400 seconds. Use the quotient and the remainder.","Great work today. See you next time!"],act:`Câu 1: 684500 giây bằng 7 ngày 22 giờ 8 phút 20 giây. Gợi ý lời giải:${code(TIME)}Câu 2: sau dòng đầu x = 10, y = 7; sau dòng thứ hai x = 7, y = 10. Hai giá trị đổi chỗ cho nhau, giống nhiệm vụ cuối của trò chơi.`,ans:["It is 7 days, 22 hours, 8 minutes and 20 seconds.","Now x is 7 and y is 10. They swap."]}])}
 ${nb("tong-ket")}`},
+
+sheet(17),
 
 {id:"vo-ghi",nav:"Notebook",min:0,c:"",html:`
 <h2>Your notebook for Lesson 17</h2>

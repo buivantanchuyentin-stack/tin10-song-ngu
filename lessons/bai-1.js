@@ -1,15 +1,15 @@
 {
 const WORDS=[
-["Informatics","/ˌɪnfəˈmætɪks/","in-phờ-MÁT-tích-x","Today, we learn Informatics."],
+["Informatics","/ˌɪnfəˈmætɪks/","in-phờ-MÁT-tích-x","Today, we are studying Informatics."],
 ["Data","/ˈdeɪtə/","ĐÂY-tờ","The text you type is data."],
 ["Information","/ˌɪnfəˈmeɪʃn/","in-phờ-MÂY-shần","Information is the meaning of data."],
 ["Input data","/ˈɪnpʊt ˈdeɪtə/","IN-pút ĐÂY-tờ","We use the keyboard to input data."],
 ["Process data","/ˈprəʊses ˈdeɪtə/","PRÂU-xét ĐÂY-tờ","The computer processes data fast."],
-["Output results","/ˈaʊtpʊt rɪˈzʌlts/","AO-pút ri-DẮL-tx","The screen shows the results."],
+["Output results","/ˈaʊtpʊt rɪˈzʌlts/","AO-pút ri-DẮL-tx","The screen displays the results."],
 ["Bit","/bɪt/","bít","A bit is a 0 or a 1."],
 ["Byte","/baɪt/","bai-t","One byte has 8 bits."],
 ["Digital device","/ˈdɪdʒɪtl dɪˈvaɪs/","ĐÍ-gi-tồ đi-VAI-x","A smartphone is a digital device."],
-["Digitization","/ˌdɪdʒɪtaɪˈzeɪʃn/","đi-gi-tai-DÂY-shần","We scan a book. This is digitization."]];
+["Digitization","/ˌdɪdʒɪtaɪˈzeɪʃn/","đi-gi-tai-DÂY-shần","Digitization turns books and photos into digital data."]];
 const DEV=reg([["A watch with no battery",1],["A vinyl record",1],["A Wi-Fi router",0],["A memory card",0],["A laptop",0]].map(([q,vi,k],i)=>({id:"d"+i,q,vi,o:["Digital","Not digital"],k,why:k?"It does not use bits.":"It works with bits, 0 and 1."})));
 const NUM=reg([
 {id:"n2",q:"3 MB = ? KB",k:3072,why:"3 × 1024 = 3072"},
@@ -49,7 +49,7 @@ const opt=s=>U.map(u=>`<option${u==s?" selected":""}>${u}</option>`).join("");
 
 // Tiến trình lên lớp, bám các mục và hoạt động của sách giáo khoa, trang lý thuyết và bài giảng e-learning thầy cô gửi. p: tiết, min: số phút. Tổng mỗi tiết là 45 phút.
 const NB={ // Nội dung học sinh ghi vở, theo từng phần. t: tên bài, h: mục lớn, s: mục nhỏ, p: ý
-"tu-khoa":[["t","Lesson 1. Information and information processing"],["p","Key words: data, information, input, process, output, bit, byte, digital device."]],
+"tu-khoa":[["t","Lesson 1. Information and information processing"],["p","Key words: informatics, data, information, input data, process data, output results, bit, byte, digital device, digitization."]],
 "ba-buoc":[["h","1. Information and data"],["s","a) Information processing"],["p","Information helps us understand. Example: the weather news."],["p","Data is information in the computer. Data can be numbers, text, pictures or sound."],["p","Step 1. Input data: type text, scan a QR code."],["p","Step 2. Process data: make new data. Example: add the scores."],["p","Step 3. Output results: show, read aloud or save them."]],
 "du-lieu":[["s","b) Data and information"],["p","Information is the meaning of data. Data shows information."],["p","39 °C is data. “This person has a fever” is information."]],
 "toan-ven":[["p","Same information, many types of data. Example: rain in a text, a photo or a sound."],["p","Same data, many meanings. Example: 39 °C is a fever, or a very hot day."],["p","Different data, same information. Example: the ice is melting, the temperature is going up. The Earth is getting warmer."],["p","Missing data: the information can be wrong, or we do not know it."]],
@@ -82,7 +82,7 @@ ${say([["Hello, detectives! We have two teams: Team Phở and Team Bún."],["Rea
 ${steps([
 {k:"Ask",m:1,say:["Informatics is about information. A computer works with data.","Are data and information the same?"],act:"Dẫn từ trò chơi vào bài. Chưa chốt đáp án, chỉ ghi câu hỏi lên góc bảng để cuối tiết quay lại.",ans:["I think they are different."]},
 introStep("information and information processing"),
-{k:"Speak",m:2,say:["Listen and repeat after me."],act:"Mỗi từ đọc mẫu hai lần, cả lớp đọc theo, rồi mời một em đọc câu ví dụ. Bit và byte dễ nhầm, nên đọc liền nhau.",x:`<div class="words">${WORDS.map(word).join("")}</div>`}])}
+{k:"Speak",m:2,src:"Từ khóa và phiên âm theo tài liệu của Bộ, trang 20, 21",say:["Listen and repeat after me."],act:"Mỗi từ đọc mẫu hai lần, cả lớp đọc theo, rồi mời một em đọc câu ví dụ. Bit và byte dễ nhầm, nên đọc liền nhau.",x:`<div class="words">${WORDS.map(word).join("")}</div>`}])}
 ${nb("tu-khoa")}`},
 
 {id:"ba-buoc",nav:"1a. Information processing",p:1,min:11,c:"yel",html:`
@@ -169,6 +169,8 @@ ${steps([
 {k:"Check",m:1,say:["Say one sentence to your friend."],act:"Cho học sinh nói theo cặp, thầy cô nghe và sửa phát âm hai từ data, information.",x:`<div class="three">${["Data is ___.","Information is ___.","The three steps are ___, ___ and ___."].map(t=>`<div class="box"><p class="big" style="font-size:24px">${t}</p></div>`).join("")}</div>`},
 {k:"Homework",m:2,src:"Vận dụng, câu 1 và 2 trong sách",say:["Write the homework, please. Choose one question.","Great work today. See you next time!"],act:"Câu 1 nói về mã QR và chip trên thẻ căn cước, câu 2 nói về việc chụp ảnh bằng thiết bị số. Tiết sau gọi vài em đọc câu trả lời.",ans:["1. We scan the card. It is fast. We do not type.","2. We see the photo now. We can send it to friends."]}])}
 ${nb("tong-ket")}`},
+
+sheet(1),
 
 {id:"vo-ghi",nav:"Notebook",min:0,c:"",html:`
 <h2>Your notebook for Lesson 1</h2>
