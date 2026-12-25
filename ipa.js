@@ -1,5 +1,72 @@
 // Bảng phiên âm Anh - Anh (cùng kiểu với tài liệu tập huấn). Thêm từ mới cho bài sau: "từ phiên_âm".
-const IPA={};`afternoon ˌɑːftəˈnuːn
+const IPA={};`clear klɪə
+scary ˈskeəri
+cut kʌt
+rest rest
+love lʌv
+laugh lɑːf
+funny ˈfʌni
+cheese tʃiːz
+cheeses ˈtʃiːzɪz
+yuck jʌk
+nonlocal ˌnɒnˈləʊkl
+t tiː
+takes teɪks
+tells telz
+variables ˈveəriəblz
+variable ˈveəriəbl
+assignment əˈsaɪnmənt
+statements ˈsteɪtmənts
+statement ˈsteɪtmənt
+strings strɪŋz
+puts pʊts
+identifier aɪˈdentɪfaɪə
+keyword ˈkiːwɜːd
+keywords ˈkiːwɜːdz
+join dʒɔɪn
+joins dʒɔɪnz
+changed tʃeɪndʒd
+closes ˈkləʊzɪz
+n en
+m em
+y waɪ
+z zed
+r ɑː
+s es
+values ˈvæljuːz
+underscore ˈʌndəskɔː
+_ ˈʌndəskɔː
+my_cat maɪ ˈʌndəskɔː kæt
+names neɪmz
+aaa eɪ eɪ eɪ
+starts stɑːts
+spaces ˈspeɪsɪz
+thumb θʌm
+rules ruːlz
+slash slæʃ
+slashes ˈslæʃɪz
+stars stɑːz
+brackets ˈbrækɪts
+operators ˈɒpəreɪtəz
+sun sʌn
+flower ˈflaʊə
+flowersun ˈflaʊəsʌn
+sunflower ˈsʌnflaʊə
+ha hɑː
+hahaha hɑː hɑː hɑː
+haha hɑː hɑː
+ageage eɪdʒ eɪdʒ
+global ˈɡləʊbl
+local ˈləʊkl
+return rɪˈtɜːn
+special ˈspeʃl
+belong bɪˈlɒŋ
+while waɪl
+def def
+circle ˈsɜːkl
+fix fɪks
+hours ˈaʊəz
+afternoon ˌɑːftəˈnuːn
 fine faɪn
 learned lɜːnd
 meet miːt
@@ -1038,7 +1105,7 @@ const numIPA=n=>n<20?ONES[n]:n<100?TENS[n/10|0]+(n%10?" "+ONES[n%10]:""):n<1000?
 const SYM={"+":"plʌs","−":"ˈmaɪnəs","×":"taɪmz","÷":"dɪˈvaɪdɪd baɪ","=":"ˈiːkwəlz","≈":"ɪz əˈbaʊt",pb:"ˈpetəbaɪts",eb:"ˈeksəbaɪts",zb:"ˈzetəbaɪts",yb:"ˈjɒtəbaɪts",tb:"ˈterəbaɪts",qr:"ˌkjuː ˈɑː",id:"ˌaɪ ˈdiː","%":"pəˈsent","/":"ɔː","·":",","°c":"dɪˈɡriːz ˈselsiəs",kb:"ˈkɪləbaɪts",mb:"ˈmeɡəbaɪts",gb:"ˈɡɪɡəbaɪts",b:"biː",c:"siː",f:"ef","wi-fi":"ˈwaɪ faɪ","10a2":"ten eɪ tuː",kg:"ˈkɪləɡræmz"};
 const MISS=new Set();
 // Số có từ 4 chữ số chỉ gồm 0 và 1 được đọc từng chữ số; còn lại đọc như số thường. "the" đổi thành ði trước nguyên âm.
-const ipa=t=>{const raw=t.replace(/\bin (19|20)([1-9]\d)\b/gi,(m,a,b)=>"in "+(a==19?"nineteen ":"twenty ")+b).replace(/\.(py|txt|jpg|mp3)\b/g," dot $1").replace(/2¹⁰/g,"two to the power of ten").replace(/= \?/g,"= how many").replace(/^(\d[a-z]?\.|[a-d]\)) /i,"").replace(/(\d) B\b/g,"$1 bytes").replace(/\b1 GB/g,"1 gigabyte").replace(/\b1 KB/g,"1 kilobyte").replace(/\b1 MB/g,"1 megabyte").replace(/\b1 TB/g,"1 terabyte").replace(/(binary (?:number )?)10\b/gi,"$1one zero").replace(/1 \+ 1 = 10\b/g,"1 + 1 = one zero").replace(/binary 101\b/gi,"binary one zero one").replace(/bánh mì/gi,"bánh_mì").replace(/ (or|and) “/g," $1 “").toLowerCase().replace(/’/g,"'").match(/wi-fi|10a2|°c|___|[\d,]*\d(?:\.\d+)?|[\p{L}_]+(?:'[a-z]+)?|[+−×÷=≈%·/]|[.,?!:;]/gu)||[];
+const ipa=t=>{const raw=t.replace(/(\d) - (?=\w)|(\w) - (?=\d)/g,"$1$2 − ").replace(/(\d) \/ (?=\d)/g,"$1 slash ").replace(/\/\//g," double slash ").replace(/\*\*/g," star star ").replace(/\*/g," star ").replace(/&/g," and ").replace(/\bin (19|20)([1-9]\d)\b/gi,(m,a,b)=>"in "+(a==19?"nineteen ":"twenty ")+b).replace(/\.(py|txt|jpg|mp3)\b/g," dot $1").replace(/2¹⁰/g,"two to the power of ten").replace(/= \?/g,"= how many").replace(/^(\d[a-z]?\.|[a-d]\)) /i,"").replace(/(\d) B\b/g,"$1 bytes").replace(/\b1 GB/g,"1 gigabyte").replace(/\b1 KB/g,"1 kilobyte").replace(/\b1 MB/g,"1 megabyte").replace(/\b1 TB/g,"1 terabyte").replace(/(binary (?:number )?)10\b/gi,"$1one zero").replace(/1 \+ 1 = 10\b/g,"1 + 1 = one zero").replace(/binary 101\b/gi,"binary one zero one").replace(/bánh mì/gi,"bánh_mì").replace(/ (or|and) “/g," $1 “").toLowerCase().replace(/’/g,"'").match(/wi-fi|10a2|°c|___|[\d,]*\d(?:\.\d+)?|[\p{L}_]+(?:'[a-z]+)?|[+−×÷=≈%·/]|[.,?!:;]/gu)||[];
  const out=raw.map(w=>{
   if(/^[.,?!:;]$/.test(w))return w;if(w=="___")return"…";if(SYM[w])return SYM[w];if(IPA[w])return IPA[w];
   if(/^\d/.test(w)){const d=w.replace(/,/g,"");if(/^[01]{4,}$/.test(w)||/^0\d/.test(w))return[...w].map(c=>ONES[c]).join(" ");const[a,b]=d.split(".");return numIPA(+a)+(b?" pɔɪnt "+[...b].map(c=>ONES[c]).join(" "):"")}

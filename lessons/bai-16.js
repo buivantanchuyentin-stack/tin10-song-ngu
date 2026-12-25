@@ -47,11 +47,6 @@ const NB={ // Nội dung học sinh ghi vở. t: tên bài, h: mục lớn, s: m
 const nb=id=>note(NB[id]);
 const box=(h,...t)=>`<div class="box"><h3>${h}</h3>${t.map(x=>bi(x)).join("")}</div>`;
 const code=t=>`<pre class="code">${t}</pre>`;
-// Cửa sổ gõ lệnh trực tiếp và cửa sổ soạn thảo. PY nằm trong py.js
-const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const KIND={int:"integer",float:"float",str:"string"};
-const shellBox=(id,cmds)=>`<div class="row chips">${cmds.map(x=>`<button data-cmd="${id}" data-t="${at(x)}"><code>${esc(x)}</code></button>`).join("")}</div>
-<div class="py"><p class="pyh"><b>Python</b> Interactive mode</p><div class="log" id="${id}-log" tabindex="0" role="log" aria-label="Kết quả lệnh"></div><div class="pin"><code>&gt;&gt;&gt;</code><input id="${id}" aria-label="Gõ lệnh Python rồi nhấn Enter" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="go" data-enter="${id}">Enter</button></div></div>`;
 const HELLO='print("Hello!")\nprint("I am in Grade 10.")\nprint("5 + 3 =", 5 + 3)';
 const EDIT=[["My first program",HELLO],["Forget the quotes","print(Hello)"],["Three quotes",'print("""Roses are red.\nMy cat is fat.""")'],["Empty",""]];
 const TABLE='print("2 x 1 =", 2*1)\nprint("2 x 2 =", 2*2)\nprint("2 x 3 =", 2*3)\n…\nprint("2 x 10 =", 2*10)';
@@ -64,7 +59,7 @@ LESSONS["bai-16"]={title:"Lesson 16. High-level programming languages and Python
 <div class="box">${bi("<b>Use</b> Python in two modes.")}</div>
 <div class="box">${bi("<b>Write</b> and run your first program.")}</div></div></div>
 <div class="two" id="plan"></div>
-<div class="tn"><p><b>Cách dùng trang này:</b> dạy lần lượt từ trên xuống. Mỗi bước có câu thầy cô nói (bấm loa để nghe mẫu), việc thầy cô làm và câu học sinh nên trả lời. Cuối mỗi phần là khung giấy kẻ, học sinh chép đúng những dòng trong khung đó.</p><p><b>Nên dạy ở phòng máy.</b> Nếu máy chưa cài Python, học sinh vẫn gõ và chạy được lệnh ngay trên trang này. Các ô Python ở đây hiểu số, xâu, phép tính, <code>print()</code> và <code>quit()</code>, đủ cho Bài 16; biến và lệnh gán để dành cho Bài 17.</p></div>`},
+<div class="tn"><p><b>Cách dùng trang này:</b> dạy lần lượt từ trên xuống. Mỗi bước có câu thầy cô nói (bấm loa để nghe mẫu), việc thầy cô làm và câu học sinh nên trả lời. Cuối mỗi phần là khung giấy kẻ, học sinh chép đúng những dòng trong khung đó.</p><p><b>Nên dạy ở phòng máy.</b> Nếu máy chưa cài Python, học sinh vẫn gõ và chạy được lệnh ngay trên trang này. Các ô Python ở đây hiểu số, xâu, phép tính, <code>print()</code> và <code>quit()</code>, đủ cho Bài 16. Biến và lệnh gán cũng chạy được, nhưng để dành đến Bài 17 mới học.</p></div>`},
 
 OPENING,
 
@@ -112,8 +107,7 @@ ${steps([
 backStep("high-level languages"),
 {k:"Check",m:2,say:["Read one question from your homework, please.","You want 20 commands. Is interactive mode good?"],act:"Gọi hai em. Câu thứ hai dẫn sang chế độ soạn thảo: gõ từng lệnh thì lâu và không lưu lại được. Nhắc lại bốn dòng lệnh phóng tên lửa trong trò chơi.",ans:["No. It is slow."]},
 {k:"Explain",m:3,say:["In script mode, one file has many commands.","Open, write, save, run. Four steps!"],act:"Làm mẫu trên IDLE: File, New File; gõ lệnh; File, Save, đặt tên hello.py; Run, Run Module hoặc phím F5. Cho cả lớp vừa làm động tác vừa đọc “Open, write, save, run”.",x:`<div class="four">${box("1. Open","File, New File")}${box("2. Write","Write the program.")}${box("3. Save","Save it: hello.py")}${box("4. Run","Press F5.")}</div>`},
-{k:"Task",m:3,say:["Write your first program. Change the words and run it again."],act:"Học sinh làm trên IDLE hoặc trên ô soạn thảo ở trên, nút Run thay cho phím F5. Nút “Forget the quotes” cho thấy lỗi quên dấu nháy: Python báo NameError.",x:`<div class="row chips">${EDIT.map((x,i)=>`<button data-ed="${i}">${x[0]}</button>`).join("")}</div>
-<div class="py"><p class="pyh"><b>hello.py</b> Script mode</p><textarea id="ed" rows="5" aria-label="Soạn chương trình Python" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" wrap="off">${esc(HELLO)}</textarea><div class="pin"><button class="go" id="edrun">Run (F5)</button><span>The result is here:</span></div><div class="log" id="edout" tabindex="0" role="log" aria-label="Kết quả chạy chương trình"></div></div>`},
+{k:"Task",m:3,say:["Write your first program. Change the words and run it again."],act:"Học sinh làm trên IDLE hoặc trên ô soạn thảo ở trên, nút Run thay cho phím F5. Nút “Forget the quotes” cho thấy lỗi quên dấu nháy: Python báo NameError.",x:`${editBox("ed",EDIT,"hello.py")}`},
 {k:"Ask",m:2,src:"Câu hỏi 1 và 2 mục 2 trong sách, trang 88",say:["Are the three arrows in the file, too?","What is different between the two modes?"],act:"Đáp án câu 1: dấu nhắc chỉ có ở chế độ gõ lệnh trực tiếp, chế độ soạn thảo chỉ có con trỏ soạn thảo. Câu 2: cả hai đều chạy lệnh Python; khác nhau ở bảng trên. Bốn câu nhỏ để cả lớp trả lời nhanh.",x:`<table class="cmp"><thead><tr><th></th><th>${bi("Interactive")}</th><th>${bi("Script")}</th></tr></thead><tbody>${[["Good for","quick work","long programs"],["Commands","one by one","all together"],["Run","Enter","F5"],["Save?","no","yes"]].map(r=>`<tr><th>${bi(r[0])}</th><td>${bi(r[1])}</td><td>${bi(r[2])}</td></tr>`).join("")}</tbody></table><div>${MODE.map(pick).join("")}</div>`,ans:["No. The arrows are only in interactive mode."]},
 quickStep(E3,"Sau câu 3, nhắc lại: chưa lưu thì IDLE sẽ yêu cầu lưu trước khi chạy.")])}
 ${nb("soan-thao")}`},
@@ -153,21 +147,7 @@ ${note(Object.values(NB).flat())}`}
 init(){
  $("#plan").innerHTML=plan("bai-16",1)+plan("bai-16",2);
  game(GAME16);
- // Cửa sổ gõ lệnh: kết quả kèm tên kiểu dữ liệu, mũi tên lên xuống gọi lại lệnh cũ
- const sh={};
- const enter=(id,t)=>{const s=sh[id],log=$(`#${id}-log`),r=PY.shell(t);
-  if(t.trim()){s.old.push(t);s.at=s.old.length}
-  if(r.quit){log.innerHTML=`<p class="pt">Bye bye! Python is ready again.</p>`;return}
-  log.insertAdjacentHTML("beforeend",`<div><p class="pc">&gt;&gt;&gt; ${esc(t)}</p>${r.out.map((o,i)=>`<p>${esc(o)}${KIND[r.type]&&i==r.out.length-1?`<i>${KIND[r.type]}</i>`:""}</p>`).join("")}${r.err?`<p class="pe">${esc(r.err)}</p>`:""}</div>`);log.scrollTop=log.scrollHeight};
- ["sh1","sh2","sh3"].forEach(id=>{const el=$("#"+id);sh[id]={old:[],at:0};el.value="";
-  const go=()=>{enter(id,el.value);el.value=""};
-  el.onkeydown=e=>{const s=sh[id];if(e.key=="Enter"&&!e.isComposing){e.preventDefault();go()}else if(e.key=="ArrowUp"||e.key=="ArrowDown"){e.preventDefault();s.at=Math.min(s.old.length,Math.max(0,s.at+(e.key=="ArrowUp"?-1:1)));el.value=s.old[s.at]||""}};
-  $(`[data-enter="${id}"]`).onclick=()=>{go();el.focus({preventScroll:true})}});
- $$("[data-cmd]").forEach(b=>b.onclick=()=>enter(b.dataset.cmd,b.dataset.t));
- // Cửa sổ soạn thảo
- const ed=$("#ed"),run=()=>{const r=PY.file(ed.value);$("#edout").innerHTML=r.out.length||r.err?r.out.map(o=>`<p>${esc(o)||"&nbsp;"}</p>`).join("")+(r.err?`<p class="pe">${esc(r.err)}</p>`:""):`<p class="pt">Nothing to show. Use print.</p>`};
- $("#edrun").onclick=run;ed.onkeydown=e=>{if(e.key=="F5"){e.preventDefault();run()}};
- $$("[data-ed]").forEach(b=>b.onclick=()=>{ed.value=EDIT[b.dataset.ed][1];run()});
+ startPy();
  scoring([...E1,...E2,...E3,...E4,...TYPE,...MODE].map(x=>x.id));
 }};
 }

@@ -21,9 +21,9 @@ const CHAPTERS=[
 {c:5,t:"Giải quyết vấn đề với sự trợ giúp của máy tính",n:"Bài 16",en:"High-level programming languages and Python",vi:"Ngôn ngữ lập trình bậc cao và Python",open:"bai-16",
  why:"Lệnh Python vốn là từ tiếng Anh ngắn. Học sinh gõ một dòng là thấy kết quả ngay, kể cả khi máy chưa cài Python.",
  warm:"Make the robot talk! Hai đội chọn lệnh Python, người máy làm đúng y như lệnh đó. Cuối trò lộ ra ngôn ngữ bậc cao, chương trình dịch, lệnh print, kiểu dữ liệu và chương trình."},
-{c:5,t:"Giải quyết vấn đề với sự trợ giúp của máy tính",n:"Bài 17",en:"Variables and assignment statements",vi:"Biến và lệnh gán",
- why:"Biến giống chiếc hộp có dán nhãn. Đây cũng là nền tảng cho các bài lập trình sau.",
- warm:"Magic boxes. Ba hộp dán nhãn a, b, c. Học sinh đổi đồ trong hộp theo “lệnh” tiếng Anh."},
+{c:5,t:"Giải quyết vấn đề với sự trợ giúp của máy tính",n:"Bài 17",en:"Variables and assignment statements",vi:"Biến và lệnh gán",open:"bai-17",
+ why:"Biến giống chiếc hộp có dán tên. Đây cũng là nền tảng cho các bài lập trình sau.",
+ warm:"Help the cat with the boxes! Hai đội chọn lệnh Python để cất cá, chia cá và đổi chỗ các hộp. Cuối trò lộ ra biến, lệnh gán, từ khóa, phép chia nguyên và xâu."},
 {c:6,t:"Hướng nghiệp với tin học",n:"Bài 34",en:"Software development profession",vi:"Nghề phát triển phần mềm",
  why:"Học sinh nói về vai trò và công việc bằng câu đơn: “A tester finds bugs.”",
  warm:"App in 8 minutes. Mỗi nhóm nhận thẻ vai, vẽ một ứng dụng cho trường mình trên giấy."}
