@@ -4,7 +4,7 @@
 // loopBox(id, chương trình, [[biến, 0 đầu lượt | 1 cuối lượt]…], điều kiện): bảng theo dõi vòng lặp, bấm Next để mở từng lượt.
 // startPy() gọi một lần trong init của bài.
 const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const KIND={int:"integer",float:"float",str:"string",bool:"boolean"};
+const KIND={int:"integer",float:"float",str:"string",bool:"boolean",list:"list",tuple:"tuple"};
 const EDITS={},LOOPS={};
 const RAW='autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
 const cmdBtn=(id,t,name)=>`<button data-cmd="${id}" data-t="${at(t)}">${name||`<code>${esc(t)}</code>`}</button>`;
@@ -22,7 +22,7 @@ const startPy=()=>{
  // Chạy một lệnh. Nếu lệnh gọi input() thì chờ, lần Enter sau là dữ liệu nhập
  const enter=(id,t)=>{const s=sh[id],log=$(`#${id}-log`);let c=s.wait;
   if(c){c.typed.push(t);c.box.remove()}else{if(t.trim()){s.old.push(t);s.at=s.old.length}c={t,typed:[]}}
-  const env=new Map(s.env),r=PY.shell(c.t,env,c.typed);s.wait=null;
+  const env=PY.copy(s.env),r=PY.shell(c.t,env,c.typed);s.wait=null;
   if(r.quit){s.env.clear();mem(id);log.innerHTML=`<p class="pt">Bye bye! Python is ready again.</p>`}
   else{const n=r.out.length-1,d=document.createElement("div");d.innerHTML=`<p class="pc">&gt;&gt;&gt; ${esc(c.t).replace(/\n/g,"\n... ")}</p>${KIND[r.type]&&n>=0?lines(r.out.slice(0,-1))+`<p>${esc(r.out[n])}<i>${KIND[r.type]}</i></p>`:lines(r.out)}${r.err?`<p class="pe">${esc(r.err)}</p>`:""}`;log.append(d);
    if(r.wait)s.wait={...c,box:d};else s.env=env;mem(id);if(!s.wait&&s.next?.length)enter(id,s.next.shift())}
@@ -43,7 +43,7 @@ const startPy=()=>{
   el.onkeydown=e=>{const l=el.value.slice(0,el.selectionStart).split("\n").at(-1);if(e.key=="F5"){e.preventDefault();run(id)}else if(e.key=="Enter"&&!e.isComposing){e.preventDefault();put("\n"+l.match(/^[ \t]*/)[0]+(/:\s*$/.test(l)?"    ":""))}else if(e.key=="Tab"&&!e.shiftKey&&!l.trim()){e.preventDefault();put("    ")}}});
  $$("[data-ed]").forEach(b=>b.onclick=()=>{const id=b.dataset.ed;$("#"+id).value=EDITS[id][b.dataset.i][1];run(id)});
  // Bảng theo dõi vòng lặp
- const loop=id=>{const o=LOOPS[id],r=PY.file(o.src),get=(e,n)=>e.has(n)?esc(PY.show(e.get(n))):"",test=e=>PY.shell(o.cond,new Map(e)).out[0];
+ const loop=id=>{const o=LOOPS[id],r=PY.file(o.src),get=(e,n)=>e.has(n)?esc(PY.show(e.get(n))):"",test=e=>PY.shell(o.cond,PY.copy(e)).out[0];
   const cut=(a,k)=>esc(a.slice(k).replace(/\n/g," "));
   const rows=r.turns.map((t,i)=>`<tr><td>${i+1}</td>${o.cols.map(([n,k])=>`<td><code>${get(k?t.env:t.pre,n)}</code></td>`).join("")}${o.cond?`<td><code>${test(t.pre)}</code></td>`:""}<td><code>${cut(t.txt,0)}</code></td></tr>`);
   rows.push(`<tr class="last"><td>Stop</td>${o.cols.map(([n])=>`<td><code>${get(r.env,n)}</code></td>`).join("")}${o.cond?`<td><code>${test(r.env)}</code></td>`:""}<td><code>${cut(r.txt,0)}</code></td></tr>`);return rows};

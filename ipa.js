@@ -1262,7 +1262,234 @@ yes jes
 yet jet
 you ju
 your jɔː
-yours jɔːz`.split("\n").forEach(l=>{const i=l.indexOf(" ");IPA[l.slice(0,i)]=l.slice(i+1)});
+yours jɔːz
+square skweə
+elements ˈelɪmənts
+index ˈɪndeks
+len len
+element ˈelɪmənt
+traversal trəˈvɜːsl
+visit ˈvɪzɪt
+append əˈpend
+anywhere ˈeniweə
+del del
+train treɪn
+lists lɪsts
+foods fuːdz
+egg eɡ
+often ˈɒfn
+booleans ˈbuːliənz
+shorter ˈʃɔːtə
+fruits fruːts
+apple ˈæpl
+cherry ˈtʃeri
+orange ˈɒrɪndʒ
+fruit fruːt
+remove rɪˈmuːv
+insert ɪnˈsɜːt
+sort sɔːt
+reverse rɪˈvɜːs
+front frʌnt
+sorted ˈsɔːtɪd
+deleted dɪˈliːtɪd
+shelf ʃelf
+mess mes
+method ˈmeθəd
+kite kaɪt
+sock sɒk
+row rəʊ
+master ˈmɑːstə
+found faʊnd
+character ˈkærəktə
+characters ˈkærəktəz
+g dʒiː
+h eɪtʃ
+j dʒeɪ
+l el
+visits ˈvɪzɪts
+ch ˌsiː ˈeɪtʃ
+pyt ˌpiː waɪ ˈtiː
+yth ˌwaɪ tiː ˈeɪtʃ
+pyth ˌpiː waɪ tiː ˈeɪtʃ
+tho ˌtiː eɪtʃ ˈəʊ
+skq ˌes keɪ ˈkjuː
+ac ˌeɪ ˈsiː
+tac ˌtiː eɪ ˈsiː
+ab ˌeɪ ˈbiː
+ba ˌbiː ˈeɪ
+cd ˌsiː ˈdiː
+abcd ˌeɪ biː siː ˈdiː
+st ˌes ˈtiː
+ax eɪ eks
+bx biː eks
+gcd ˌdʒiː siː ˈdiː
+lcm ˌel siː ˈem
+indexerror ˈɪndeks ˈerə
+valueerror ˈvæljuː ˈerə
+typeerror ˈtaɪp ˈerə
+syntaxerror ˈsɪntæks ˈerə
+zerodivisionerror ˈzɪərəʊ dɪˈvɪʒn ˈerə
+necklace ˈnekləs
+glued ɡluːd
+immutable ɪˈmjuːtəbl
+substring ˈsʌbstrɪŋ
+split splɪt
+floats fləʊts
+given ˈɡɪvn
+vietnamese ˌvjetnəˈmiːz
+papers ˈpeɪpəz
+scissors ˈsɪzəz
+glue ɡluː
+glues ɡluːz
+separator ˈsepəreɪtə
+occurrence əˈkʌrəns
+caterpillar ˈkætəpɪlə
+animals ˈænɪmlz
+others ˈʌðəz
+divides dɪˈvaɪdz
+grade ɡreɪd
+red red
+green ɡriːn
+blue bluː
+function ˈfʌŋkʃn
+functions ˈfʌŋkʃnz
+none nʌn
+built bɪlt
+build bɪld
+prime praɪm
+primes praɪmz
+user ˈjuːzə
+define dɪˈfaɪn
+defined dɪˈfaɪnd
+parameter pəˈræmɪtə
+parameters pəˈræmɪtəz
+argument ˈɑːɡjumənt
+arguments ˈɑːɡjumənts
+returns rɪˈtɜːnz
+meeting ˈmiːtɪŋ
+greeting ˈɡriːtɪŋ
+loops luːps
+subprogram ˌsʌbˈprəʊɡræm
+subprograms ˌsʌbˈprəʊɡræmz
+bug bʌɡ
+bugs bʌɡz
+main meɪn
+merge mɜːdʒ
+info ˈɪnfəʊ
+reuse ˌriːˈjuːz
+chairs tʃeəz
+sits sɪts
+longer ˈlɒŋɡə
+mix mɪks
+scope skəʊp
+indexes ˈɪndeksɪz
+lives lɪvz
+bag bæɡ
+pen pen
+problem ˈprɒbləm
+date deɪt
+everywhere ˈevriweə
+increment ˈɪŋkrəmənt
+sorts sɔːts
+logic ˈlɒdʒɪk
+runtime ˈrʌntaɪm
+hardest ˈhɑːdɪst
+zeros ˈzɪərəʊz
+debug ˌdiːˈbʌɡ
+debugging ˌdiːˈbʌɡɪŋ
+debugger ˌdiːˈbʌɡə
+running ˈrʌnɪŋ
+finding ˈfaɪndɪŋ
+fixing ˈfɪksɪŋ
+deleting dɪˈliːtɪŋ
+identifying aɪˈdentɪfaɪɪŋ
+kinds kaɪndz
+sick sɪk
+formula ˈfɔːmjələ
+grammar ˈɡræmə
+friend's frendz
+doctors ˈdɒktəz
+meets miːts
+pass pɑːs
+test test
+testing ˈtestɪŋ
+tests tests
+sure ʃʊə
+normal ˈnɔːml
+border ˈbɔːdə
+making ˈmeɪkɪŋ
+intermediate ˌɪntəˈmiːdiət
+breakpoint ˈbreɪkpɔɪnt
+trace treɪs
+hides haɪdz
+exception ɪkˈsepʃn
+pencil ˈpensl
+moves muːvz
+perfect ˈpɜːfɪkt
+hunters ˈhʌntəz
+factorization ˌfæktəraɪˈzeɪʃn
+factors ˈfæktəz
+reason ˈriːzn
+solution səˈluːʃn
+solutions səˈluːʃnz
+root ruːt
+roots ruːts
+squared skweəd
+discriminant dɪˈskrɪmɪnənt
+asking ˈɑːskɪŋ
+solve sɒlv
+solves sɒlvz
+equation ɪˈkweɪʒn
+linear ˈlɪniə
+quadratic kwɒˈdrætɪk
+coefficient ˌkəʊɪˈfɪʃnt
+rows rəʊz
+columns ˈkɒləmz
+fail feɪl
+forever fərˈevə
+strip strɪp
+mass mæs
+planets ˈplænɪts
+algorithm ˈælɡərɪðəm
+review rɪˈvjuː
+tool tuːl
+treasure ˈtreʒə
+hurry ˈhʌri
+chapter ˈtʃæptə
+control kənˈtrəʊl
+efficiency ɪˈfɪʃnsi
+moon muːn
+february ˈfebruəri
+april ˈeɪprəl
+finished ˈfɪnɪʃt
+proud praʊd
+tidy ˈtaɪdi
+toy tɔɪ
+choo tʃuː
+fishmilkcake ˌfɪʃ mɪlk ˈkeɪk
+ball bɔːl
+balls bɔːlz
+toys tɔɪz
+pack pæk
+kitty ˈkɪti
+slowly ˈsləʊli
+piece piːs
+ouch aʊtʃ
+ilovefish aɪ lʌv ˈfɪʃ
+important ɪmˈpɔːtnt
+xx ˌeks ˈeks
+catch kætʃ
+worse wɜːs
+fair feə
+sad sæd
+caught kɔːt
+itself ɪtˈself
+took tʊk
+factor ˈfæktə
+gold ɡəʊld
+lost lɒst
+dash dæʃ
+e iː`.split("\n").forEach(l=>{const i=l.indexOf(" ");IPA[l.slice(0,i)]=l.slice(i+1)});
 const ONES="ˈzɪərəʊ wʌn tuː θriː fɔː faɪv sɪks ˈsevn eɪt naɪn ten ɪˈlevn twelv ˌθɜːˈtiːn ˌfɔːˈtiːn ˌfɪfˈtiːn ˌsɪksˈtiːn ˌsevnˈtiːn ˌeɪˈtiːn ˌnaɪnˈtiːn".split(" "),TENS="  ˈtwenti ˈθɜːti ˈfɔːti ˈfɪfti ˈsɪksti ˈsevnti ˈeɪti ˈnaɪnti".split(" ");
 "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ").forEach((w,i)=>IPA[w]=ONES[i]);
 "twenty thirty forty fifty sixty seventy eighty ninety".split(" ").forEach((w,i)=>IPA[w]=TENS[i+2]);
@@ -1272,10 +1499,13 @@ const MISS=new Set();
 // Số có từ 4 chữ số chỉ gồm 0 và 1 được đọc từng chữ số; còn lại đọc như số thường. "the" đổi thành ði trước nguyên âm.
 // Cách đọc các phép toán trong lập trình: / divided by, // floor divided by, % mod, * times, ** to the power of. Số kèm % như 38% vẫn đọc là percent.
 const ops=t=>t.replace(/\/\//g," floor divided by ").replace(/\//g," divided by ").replace(/\*\*/g," to the power of ").replace(/\*/g," times ").replace(/(\d%)(?![\w(])|%/g,(m,a)=>a||" mod ");
-const ipa=t=>{const raw=ops(t).replace(/\ba +(?=times |floor |mod |divided )/g,"ay ").replace(/&lt;/g,"<").replace(/\bA, B\b/g,"ay, B").replace(/\bat a\./g,"at ay.").replace(/ == /g," is equal to ").replace(/ != /g," is not equal to ").replace(/ >= /g," is greater than or equal to ").replace(/ <= /g," is less than or equal to ").replace(/ > /g," is greater than ").replace(/ < /g," is less than ").replace(/</g," ").replace(/&(lt|gt);/g," ").replace(/(\d) - (?=\w)|(\w) - (?=\d)/g,"$1$2 − ").replace(/&/g," and ").replace(/\bin (19|20)([1-9]\d)\b/gi,(m,a,b)=>"in "+(a==19?"nineteen ":"twenty ")+b).replace(/\.(py|txt|jpg|mp3)\b/g," dot $1").replace(/2¹⁰/g,"two to the power of ten").replace(/= \?/g,"= how many").replace(/^(\d[a-z]?\.|[a-d]\)) /i,"").replace(/(\d) B\b/g,"$1 bytes").replace(/\b1 GB/g,"1 gigabyte").replace(/\b1 KB/g,"1 kilobyte").replace(/\b1 MB/g,"1 megabyte").replace(/\b1 TB/g,"1 terabyte").replace(/(binary (?:number )?)10\b/gi,"$1one zero").replace(/1 \+ 1 = 10\b/g,"1 + 1 = one zero").replace(/binary 101\b/gi,"binary one zero one").replace(/bánh mì/gi,"bánh_mì").replace(/ (or|and) “/g," $1 “").toLowerCase().replace(/’/g,"'").match(/wi-fi|10a2|°c|___|[\d,]*\d(?:\.\d+)?|[\p{L}_]+(?:'[a-z]+)?|[+−×÷=≈%·/]|[.,?!:;]/gu)||[];
+// Lệnh Python nằm trong câu: A[2] đọc là "A index 2", A.sort() đọc là "A dot sort", chữ A là tên biến thì đọc eɪ (khác mạo từ a)
+const inCode=t=>t.replace(/""\.(?=join)/g,"empty dot ").replace(/" "\.(?=join)/g,"space dot ").replace(/"-"\.(?=join)/g,"dash dot ").replace(/\(","\)/g," comma").replace(/\("-"\)/g," dash").replace(/\b([A-Za-z_]\w*)\[(?=[^\],]+\])/g,"$1 index ").replace(/\b([A-Za-z_]\w*)\.(?=[a-z_]+(?:\(| comma| dash))/g,"$1 dot ").replace(/\b[Aa](?=\s*(?:[,?)=:;"+−/]|- |>|&[lg]t;|<(?![a-z/])|\.(?!\w)|$|(?:index|dot|is|are|has|gives|and|after|with|or|from|in|if)\b))/g,"ay").replace(/(^|[\s(,=])-(?=[\dA-Za-z(])/g,"$1− ").replace(/([)\w\]]) - (?=[\w(])/g,"$1 − ").replace(/²/g," squared");
+const ipa=t=>{const raw=ops(inCode(t)).replace(/\ba +(?=times |floor |mod |divided )/g,"ay ").replace(/&lt;/g,"<").replace(/\bA, B\b/g,"ay, B").replace(/\bat a\./g,"at ay.").replace(/ == /g," is equal to ").replace(/ != /g," is not equal to ").replace(/ >= /g," is greater than or equal to ").replace(/ <= /g," is less than or equal to ").replace(/ > /g," is greater than ").replace(/ < /g," is less than ").replace(/</g," ").replace(/&(lt|gt);/g," ").replace(/(\d) - (?=\w)|(\w) - (?=\d)/g,"$1$2 − ").replace(/&/g," and ").replace(/\bin (19|20)([1-9]\d)\b/gi,(m,a,b)=>"in "+(a==19?"nineteen ":"twenty ")+b).replace(/\.(py|txt|jpg|mp3)\b/g," dot $1").replace(/2¹⁰/g,"two to the power of ten").replace(/= \?/g,"= how many").replace(/^(\d[a-z]?\.|[a-d]\)) /i,"").replace(/(\d) B\b/g,"$1 bytes").replace(/\b1 GB/g,"1 gigabyte").replace(/\b1 KB/g,"1 kilobyte").replace(/\b1 MB/g,"1 megabyte").replace(/\b1 TB/g,"1 terabyte").replace(/(binary (?:number )?)10\b/gi,"$1one zero").replace(/1 \+ 1 = 10\b/g,"1 + 1 = one zero").replace(/binary 101\b/gi,"binary one zero one").replace(/bánh mì/gi,"bánh_mì").replace(/ (or|and) “/g," $1 “").toLowerCase().replace(/’/g,"'").match(/wi-fi|10a2|°c|___|[\d,]*\d(?:\.\d+)?|[\p{L}_]+(?:'[a-z]+)?|[+−×÷=≈%·/]|[.,?!:;]/gu)||[];
  const out=raw.map(w=>{
   if(/^[.,?!:;]$/.test(w))return w;if(w=="___")return"…";if(SYM[w])return SYM[w];if(IPA[w])return IPA[w];
   if(/^\d/.test(w)){const d=w.replace(/,/g,"");if(/^[01]{4,}$/.test(w)||/^0\d/.test(w))return[...w].map(c=>ONES[c]).join(" ");const[a,b]=d.split(".");return numIPA(+a)+(b?" pɔɪnt "+[...b].map(c=>ONES[c]).join(" "):"")}
+  if(/\w_\w/.test(w)&&w.split("_").some(x=>IPA[x]))return w.split("_").map(x=>IPA[x]||SYM[x]||x).join(" ");
   MISS.add(w);return w.replace("_"," ")});
  const V=/^[ˈˌ]?[aeiouæɑɒɔəɜɪʊʌ]/;
  return out.map((x,i)=>{const n=out[i+1]||"";if(x=="ðə"&&V.test(n))return"ði";if(x=="tə"&&(V.test(n)||!n||/[.,?!]/.test(n)))return"tu";if(x=="fə"&&(!n||/[.,?!:;]/.test(n)))return"fɔː";return x}).join(" ").replace(/ ([.,?!:;])/g,"$1").replace(/[.:;]$/,"").replace(/(\S)([ˈˌ])/g,"$1\u2060$2")};
